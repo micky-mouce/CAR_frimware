@@ -70,13 +70,19 @@ void Motor_SetCommand(MotorId motor, int16_t input_command)
 
     if (command > 0)
     {
-        PWM_SetDuty(positive, (uint16_t)command);
-        PWM_SetDuty(negative, 0u);
+        /* WHEELTEC AT8236 drive: one input is held high while the opposite
+         * input receives the complement of the requested duty.
+         */
+        PWM_SetDuty(positive, PWM_PERIOD_TICKS);
+        PWM_SetDuty(negative,
+                    (uint16_t)(PWM_PERIOD_TICKS - (uint16_t)command));
     }
     else if (command < 0)
     {
-        PWM_SetDuty(positive, 0u);
-        PWM_SetDuty(negative, (uint16_t)(-command));
+        PWM_SetDuty(positive,
+                    (uint16_t)(PWM_PERIOD_TICKS -
+                               (uint16_t)(-command)));
+        PWM_SetDuty(negative, PWM_PERIOD_TICKS);
     }
     else
     {

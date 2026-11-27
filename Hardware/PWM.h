@@ -3,6 +3,8 @@
 
 #include "stm32f4xx.h"
 
+#define PWM_PERIOD_TICKS  8399u
+
 typedef enum
 {
     PWM_CH_A_POS = 0,

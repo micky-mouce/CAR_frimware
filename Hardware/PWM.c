@@ -1,7 +1,5 @@
 #include "PWM.h"
 
-#define PWM_PERIOD  8399u
-
 static void PWM_InitTimer(TIM_TypeDef *timer)
 {
     TIM_TimeBaseInitTypeDef time_base;
@@ -10,7 +8,7 @@ static void PWM_InitTimer(TIM_TypeDef *timer)
     TIM_TimeBaseStructInit(&time_base);
     time_base.TIM_Prescaler = 0u;
     time_base.TIM_CounterMode = TIM_CounterMode_Up;
-    time_base.TIM_Period = PWM_PERIOD;
+    time_base.TIM_Period = PWM_PERIOD_TICKS;
     time_base.TIM_ClockDivision = TIM_CKD_DIV1;
     time_base.TIM_RepetitionCounter = 0u;
     TIM_TimeBaseInit(timer, &time_base);
@@ -81,9 +79,9 @@ void PWM_Init(void)
 
 void PWM_SetDuty(PWM_Channel channel, uint16_t duty)
 {
-    if (duty > PWM_PERIOD)
+    if (duty > PWM_PERIOD_TICKS)
     {
-        duty = PWM_PERIOD;
+        duty = PWM_PERIOD_TICKS;
     }
 
     switch (channel)
