@@ -4,6 +4,11 @@
 
 static int8_t Motor_GetSign(MotorId motor)
 {
+#ifdef C30D_MECANUM_TEST
+    /* R3 X mecanum wheel test: reverse A/B; keep C/D polarity.
+     * Socket positions remain A=FL, B=FR, C=RL, D=RR. */
+    return (motor == MOTOR_A || motor == MOTOR_B) ? -1 : 1;
+#else
     switch (motor)
     {
         case MOTOR_A: return MOTOR_SIGN_A;
@@ -12,6 +17,7 @@ static int8_t Motor_GetSign(MotorId motor)
         case MOTOR_D: return MOTOR_SIGN_D;
         default:      return 1;
     }
+#endif
 }
 
 static void Motor_GetChannels(MotorId motor,

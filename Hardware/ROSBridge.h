@@ -14,7 +14,8 @@ typedef enum
 {
     ROS_CMD_NONE = 0,
     ROS_CMD_RUN,
-    ROS_CMD_STOP
+    ROS_CMD_STOP,
+    ROS_CMD_TEST
 } ROS_CommandType;
 
 typedef struct
@@ -22,6 +23,8 @@ typedef struct
     ROS_CommandType command;
     MotionId motion;
     uint16_t target_rpm;
+    uint8_t test_motor;
+    int16_t test_pwm;
 } ROS_Command;
 
 typedef struct
@@ -43,6 +46,12 @@ uint8_t ROSBridge_HasValidCommand(void);
 uint32_t ROSBridge_GetCommandAgeMs(void);
 
 void ROSBridge_SendReady(void);
+void ROSBridge_SendPower(uint32_t mv, uint16_t raw, uint8_t fault,
+                        uint8_t allow, uint8_t ps2, uint8_t enabled,
+                        const int16_t pwm[4]);
 void ROSBridge_SendStatus(const ROS_Status *status);
+uint8_t ROSBridge_DiagnosticsEnabled(void);
+void ROSBridge_SendEncoder(uint32_t ms, uint8_t enabled,
+                           const uint32_t counts[MOTOR_COUNT]);
 
 #endif

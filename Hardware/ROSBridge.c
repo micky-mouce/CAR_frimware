@@ -22,6 +22,49 @@ static USART_TypeDef * const ros_uart[ROS_PORT_COUNT] = {USART1, USART3};
 static uint32_t status_sequence = 0u;
 static uint8_t  has_valid_command = 0u;
 static uint32_t last_valid_command_ms = 0u;
+static uint8_t diagnostics_enabled = 0u;
+static char ROSBridge_ToUpper(char value);
+
+uint8_t ROSBridge_DiagnosticsEnabled(void) { return diagnostics_enabled; }
+
+/* TEST,A,-120: dedicated commissioning command, bounded to +/-1600.
+ * Diagnostics must be requested first. Invalid commands never renew lease.
+ */
+static uint8_t ROSBridge_ParseTest(const char *line, ROS_Command *command)
+{
+    uint8_t i;
+    uint32_t value = 0u;
+    int32_t sign = 1;
+    const char *p = line;
+    const char *prefix = "TEST,";
+    uint32_t limit = 1600u;
+    if (!diagnostics_enabled) return 0u;
+    /* BOOST is explicit; ordinary TEST retains its lower commissioning cap. */
+    if (ROSBridge_ToUpper(p[0]) == 'B')
+    {
+        prefix = "BOOST,";
+        limit = 6000u;
+    }
+    for (i = 0u; prefix[i] != '\0'; i++)
+        if ((p[i] == '\0') || (ROSBridge_ToUpper(p[i]) != prefix[i])) return 0u;
+    p += i;
+    if ((p[0] < 'A') || (p[0] > 'D') || (p[1] != ',')) return 0u;
+    command->test_motor = (uint8_t)(p[0] - 'A');
+    p += 2;
+    if (*p == '-') { sign = -1; p++; }
+    if ((*p < '0') || (*p > '9')) return 0u;
+    while ((*p >= '0') && (*p <= '9'))
+    {
+        value = value * 10u + (uint32_t)(*p++ - '0');
+        if (value > limit) return 0u;
+    }
+    if (*p != '\0') return 0u;
+    command->command = ROS_CMD_TEST;
+    command->motion = MOTION_STOP;
+    command->target_rpm = 0u;
+    command->test_pwm = (int16_t)(sign * (int32_t)value);
+    return 1u;
+}
 
 static uint8_t ROSBridge_ReadByte(ROS_RxContext *context, uint8_t *data)
 {
@@ -118,6 +161,15 @@ static uint8_t ROSBridge_ProcessLine(char *line, ROS_Command *command)
     else if (ROSBridge_EqualsIgnoreCase(line, "PING"))
     {
         ROSBridge_SendString("PONG\r\n");
+    }
+    else if (ROSBridge_EqualsIgnoreCase(line, "DIAG"))
+    {
+        diagnostics_enabled = 1u;
+        ROSBridge_SendString("DIAG,VERSION=1,MAX_PWM=1600,BOOST_MAX_PWM=6000,MAX_TEST_MS=8000\r\n");
+    }
+    else if (ROSBridge_ParseTest(line, command))
+    {
+        result = 1u;
     }
     else if (Motion_Parse(line, &command->motion, &command->target_rpm))
     {
@@ -369,6 +421,52 @@ void ROSBridge_SendReady(void)
 {
     ROSBridge_SendString("READY,PROTOCOL=OMNI_4WD_V2,DRIVE=OMNI4,"
                          "UART1+UART3=115200,HEARTBEAT_TIMEOUT_MS=500\r\n");
+}
+
+void ROSBridge_SendEncoder(uint32_t ms, uint8_t enabled,
+                           const uint32_t counts[MOTOR_COUNT])
+{
+    char buffer[160];
+    uint16_t position = 0u;
+    uint8_t i;
+    position = ROSBridge_AppendString(buffer, position, "ENC,MS=");
+    position = ROSBridge_AppendUnsigned(buffer, position, ms);
+    position = ROSBridge_AppendString(buffer, position, ",EN=");
+    position = ROSBridge_AppendUnsigned(buffer, position, enabled);
+    for (i = 0u; i < MOTOR_COUNT; i++)
+    {
+        position = ROSBridge_AppendString(buffer, position, ",RAW_");
+        buffer[position++] = (char)('A' + i);
+        buffer[position++] = '=';
+        position = ROSBridge_AppendUnsigned(buffer, position, counts[i]);
+    }
+    position = ROSBridge_AppendString(buffer, position, "\r\n");
+    buffer[position] = '\0';
+    ROSBridge_SendString(buffer);
+}
+
+void ROSBridge_SendPower(uint32_t mv, uint16_t raw, uint8_t fault,
+                        uint8_t allow, uint8_t ps2, uint8_t enabled,
+                        const int16_t pwm[4])
+{
+    char buffer[192];
+    uint16_t p=0u;
+    p=ROSBridge_AppendString(buffer,p,"POWER,MV=");
+    p=ROSBridge_AppendUnsigned(buffer,p,mv);
+    p=ROSBridge_AppendString(buffer,p,",RAW=");
+    p=ROSBridge_AppendUnsigned(buffer,p,raw);
+    p=ROSBridge_AppendString(buffer,p,",FAULT=");
+    p=ROSBridge_AppendUnsigned(buffer,p,fault);
+    p=ROSBridge_AppendString(buffer,p,",ALLOW=");
+    p=ROSBridge_AppendUnsigned(buffer,p,allow);
+    p=ROSBridge_AppendString(buffer,p,",PS2=");
+    p=ROSBridge_AppendUnsigned(buffer,p,ps2);
+    p=ROSBridge_AppendString(buffer,p,",EN=");
+    p=ROSBridge_AppendUnsigned(buffer,p,enabled);
+    p=ROSBridge_AppendWheelValues(buffer,p,"PWM_",pwm);
+    p=ROSBridge_AppendString(buffer,p,"\r\n");
+    buffer[p]='\0';
+    ROSBridge_SendString(buffer);
 }
 
 void ROSBridge_SendStatus(const ROS_Status *status)

@@ -1,5 +1,6 @@
 #include "stm32f4xx.h"
 #include "Board.h"
+#include "BoardConfig.h"
 #include "Timer.h"
 #include "Motor.h"
 #include "Encoder.h"
@@ -31,11 +32,95 @@ static PID_Controller wheel_pid[MOTOR_COUNT];
 static uint8_t status_counter = 0u;
 static uint16_t led_counter = 0u;
 static uint8_t oled_counter = 0u;
+static uint8_t test_active = 0u;
+static uint8_t test_motor = 0u;
+static int16_t test_pwm = 0;
+static uint32_t test_started_ms = 0u;
+static uint8_t test_locked = 0u;
 
 static void Drive_EnterState(DriveState new_state, const char *reason);
 static void Drive_ApplyTarget(MotionId new_motion, uint16_t new_target);
 static void Drive_UpdateLeds(void);
 static void OLED_UpdateDisplay(void);
+
+static int16_t Drive_CalculateOutput(uint8_t index, float rpm)
+{
+    int32_t requested;
+    int32_t previous;
+
+    if (settle_ticks != 0u) return 0;
+    if (test_active)
+    {
+        if (index != test_motor) return 0;
+        requested = test_pwm;
+        previous = motor_pwm[index];
+        if (requested > previous + 120) requested = previous + 120;
+        if (requested < previous - 120) requested = previous - 120;
+        return (int16_t)requested;
+    }
+    if ((index != MOTOR_C) || C_USE_ENCODER_PID)
+    {
+        return (int16_t)PID_Calc(&wheel_pid[index], rpm);
+    }
+
+    requested = (int32_t)wheel_target[index] * C_OPEN_LOOP_PWM_PER_RPM;
+    if (requested > C_OPEN_LOOP_MAX_PWM) requested = C_OPEN_LOOP_MAX_PWM;
+    if (requested < -C_OPEN_LOOP_MAX_PWM) requested = -C_OPEN_LOOP_MAX_PWM;
+    if (requested == 0) return 0;
+
+    previous = motor_pwm[index];
+    if (requested > previous + C_OPEN_LOOP_SLEW_STEP)
+        requested = previous + C_OPEN_LOOP_SLEW_STEP;
+    if (requested < previous - C_OPEN_LOOP_SLEW_STEP)
+        requested = previous - C_OPEN_LOOP_SLEW_STEP;
+    return (int16_t)requested;
+}
+
+static void Drive_ApplyTest(const ROS_Command *command)
+{
+    if (test_locked) return;
+    if (!Board_IsEnabled())
+    {
+        Drive_EnterState(DRIVE_STOP, "HW_DISABLED");
+    }
+    else
+    {
+        /* Only enter from STOP, or renew the same wheel and
+         * polarity. Changing wheel/direction requires STOP. */
+        if (drive_state == DRIVE_STOP)
+        {
+            Drive_EnterState(DRIVE_STOP, "ROS_STOP");
+            test_active = 1u;
+            test_motor = command->test_motor;
+            test_pwm = command->test_pwm;
+            target_rpm = 0u;
+            test_started_ms = Timer_GetMs();
+            Drive_EnterState(DRIVE_RUN, "ROS_RUN");
+            settle_ticks = 1u;
+        }
+        else if (test_active && test_motor == command->test_motor &&
+                 ((int32_t)test_pwm * command->test_pwm >= 0))
+        {
+            test_pwm = command->test_pwm;
+        }
+        else
+        {
+            Drive_EnterState(DRIVE_STOP, "ROS_STOP");
+            test_locked = 1u;
+        }
+    }
+}
+
+static uint8_t Drive_TestTimedOut(void)
+{
+    if (test_active && (uint32_t)(Timer_GetMs() - test_started_ms) >= 8000u)
+    {
+        Drive_EnterState(DRIVE_STOP, "TIMEOUT");
+        test_locked = 1u;
+        return 1u;
+    }
+    return 0u;
+}
 
 int main(void)
 {
@@ -67,8 +152,14 @@ int main(void)
     {
         while (ROSBridge_PollCommand(&command))
         {
+            if (command.command == ROS_CMD_TEST)
+            {
+                Drive_ApplyTest(&command);
+                continue;
+            }
             if (command.command == ROS_CMD_RUN)
             {
+                if (test_active) Drive_EnterState(DRIVE_STOP, "ROS_STOP");
                 if (Board_IsEnabled() == 0u)
                 {
                     if (drive_state != DRIVE_STOP)
@@ -91,6 +182,7 @@ int main(void)
             }
             else if (command.command == ROS_CMD_STOP)
             {
+                test_locked = 0u;
                 if (drive_state != DRIVE_STOP)
                 {
                     Drive_EnterState(DRIVE_STOP, "ROS_STOP");
@@ -124,6 +216,7 @@ int main(void)
 
                 if (fault == 0u)
                 {
+                    if (Drive_TestTimedOut()) continue;
                     if (settle_ticks > 0u)
                     {
                         Motor_StopAll();
@@ -135,8 +228,7 @@ int main(void)
 
                         actual_rpm[index] = (int16_t)(rpm +
                             (rpm >= 0.0f ? 0.5f : -0.5f));
-                        output = (settle_ticks != 0u) ? 0.0f :
-                                 PID_Calc(&wheel_pid[index], rpm);
+                        output = Drive_CalculateOutput(index, rpm);
                         motor_pwm[index] = (int16_t)output;
                         Motor_SetCommand((MotorId)index, motor_pwm[index]);
                     }
@@ -176,6 +268,13 @@ int main(void)
                     feedback.pwm[index] = motor_pwm[index];
                 }
                 ROSBridge_SendStatus(&feedback);
+                if (ROSBridge_DiagnosticsEnabled())
+                {
+                    uint32_t counts[MOTOR_COUNT];
+                    for (index = 0u; index < MOTOR_COUNT; index++)
+                        counts[index] = Encoder_GetTotal(index);
+                    ROSBridge_SendEncoder(Timer_GetMs(), Board_IsEnabled(), counts);
+                }
             }
 
             Drive_UpdateLeds();
@@ -208,6 +307,8 @@ static void Drive_EnterState(DriveState new_state, const char *reason)
     else
     {
         Motor_StopAll();
+        test_active = 0u;
+        test_pwm = 0;
         motion = MOTION_STOP;
         settle_ticks = 0u;
         for (index = 0u; index < MOTOR_COUNT; index++)

@@ -7,3 +7,9 @@ Listings/
 # Python caches
 __pycache__/
 *.py[cod]
+
+/build-calibration/
+/build-mecanum/
+/build-mecanum-keyboard/
+/build-ps2/
+/serial-backups/

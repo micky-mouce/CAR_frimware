@@ -37,6 +37,9 @@ float PID_Calc(PID_Controller *pid, float actual)
 {
     float error = pid->target - actual;
     float derivative = error - pid->last_error;
+    float previous_integral = pid->integral;
+    float output_min = (pid->target < 0.0f) ? -pid->out_max : 0.0f;
+    float output_max = (pid->target > 0.0f) ? pid->out_max : 0.0f;
     float output;
 
     if ((error > -pid->integral_zone) && (error < pid->integral_zone))
@@ -56,13 +59,18 @@ float PID_Calc(PID_Controller *pid, float actual)
     output = (pid->kp * error) + (pid->ki * pid->integral) +
              (pid->kd * derivative);
 
-    if (output > pid->out_max)
+    /* Speed regulation must not reverse the wheel to correct overspeed.
+     * Only a new signed target may request the opposite drive direction.
+     */
+    if (output > output_max)
     {
-        output = pid->out_max;
+        output = output_max;
+        if (error > 0.0f) pid->integral = previous_integral;
     }
-    if (output < -pid->out_max)
+    if (output < output_min)
     {
-        output = -pid->out_max;
+        output = output_min;
+        if (error < 0.0f) pid->integral = previous_integral;
     }
 
     return output;
