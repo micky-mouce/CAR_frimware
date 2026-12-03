@@ -1,6 +1,6 @@
 ## 当前固件：官方 C30D 的 R3 GPIO PS2 适配版（2026-12-03）
 
-按用户要求迁移到官方 FreeRTOS + 100 Hz 四轮 PI：60000 计数/圈、默认目标 1 m/s，PS2 使用 PC0/PC1/PC2/PC3。源码、构建和操作说明见 [official_c30d/README.md](official_c30d/README.md)。上电等待 10 秒，摇杆回中后打开 Motor 并按 START 解锁；SELECT 停车。当前官方版不用旧键盘串口协议，旧键盘服务已停止。迁移前恢复点为 Git `3685a0b`。
+按用户要求迁移到官方 FreeRTOS + 100 Hz 四轮 PI：60000 计数/圈、默认及目标轮速上限 0.5 m/s，PS2 使用 PC0/PC1/PC2/PC3。源码、构建和操作说明见 [official_c30d/README.md](official_c30d/README.md)。上电等待 10 秒，摇杆回中后打开 Motor 并按 START 解锁；SELECT 停车。当前官方版不用旧键盘串口协议，旧键盘服务已停止。迁移前恢复点为 Git `3685a0b`。
 
 以下是先前自制固件的配置和历史记录。
 

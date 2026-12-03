@@ -41,7 +41,7 @@ Output  : none
 **************************************************************************/
 void Drive_Motor(float Vx,float Vy,float Vz)
 {
-		float amplitude=3.5; //Wheel target speed limit //车轮目标速度限幅
+		float amplitude=0.5f; //Wheel target speed limit //车轮目标速度限幅
 	
 	  //Speed smoothing is enabled when moving the omnidirectional trolley
 	  //全向移动小车才开启速度平滑处理
@@ -70,11 +70,18 @@ void Drive_Motor(float Vx,float Vy,float Vz)
 			MOTOR_C.Target   = Vx+Vy-Vz*(Axle_spacing+Wheel_spacing);
 			MOTOR_D.Target   = Vx-Vy+Vz*(Axle_spacing+Wheel_spacing);
 		
-			//Wheel (motor) target speed limit //车轮(电机)目标速度限幅
-			MOTOR_A.Target=target_limit_float(MOTOR_A.Target,-amplitude,amplitude); 
-			MOTOR_B.Target=target_limit_float(MOTOR_B.Target,-amplitude,amplitude); 
-			MOTOR_C.Target=target_limit_float(MOTOR_C.Target,-amplitude,amplitude); 
-			MOTOR_D.Target=target_limit_float(MOTOR_D.Target,-amplitude,amplitude); 
+            /* Scale all four wheels together to preserve the requested direction
+             * while bounding combined translation/rotation to 0.5 m/s per wheel. */
+            float peak=float_abs(MOTOR_A.Target);
+            if(float_abs(MOTOR_B.Target)>peak) peak=float_abs(MOTOR_B.Target);
+            if(float_abs(MOTOR_C.Target)>peak) peak=float_abs(MOTOR_C.Target);
+            if(float_abs(MOTOR_D.Target)>peak) peak=float_abs(MOTOR_D.Target);
+            if(peak>amplitude) {
+                float scale=amplitude/peak;
+                MOTOR_A.Target*=scale; MOTOR_B.Target*=scale;
+                MOTOR_C.Target*=scale; MOTOR_D.Target*=scale;
+            }
+
 		} 
 		
 		//Omni car
@@ -544,6 +551,7 @@ void PS2_Control(void)
 	  else if(PS2_KEY==9)	RC_Velocity-=5;  //To slow down //减速	
 	}
 		if(RC_Velocity<0)   RC_Velocity=0;
+        if(RC_Velocity>500) RC_Velocity=500; /* 0.5 m/s remote-control ceiling */
 	
 	  //Handle PS2 controller control commands
 	  //对PS2手柄控制命令进行处理

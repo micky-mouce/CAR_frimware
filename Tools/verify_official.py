@@ -24,7 +24,7 @@ def main():
  finally:s.close()
  result={'rows':rows,'raw':raw,'passed':False}
  if len(rows)>=10:
-  result['passed']=all(r.get('EN')==0 and r.get('CPR')==60000 and r.get('SET')==1000 and
+  result['passed']=all(r.get('EN')==0 and r.get('CPR')==60000 and r.get('SET')==500 and
     all(r.get(k)==0 for k in ['TA','TB','TC','TD','PA','PB','PC','PD']) for r in rows)
   result['passed'] &= rows[-1]['MS']>rows[0]['MS']
  args.output.parent.mkdir(parents=True,exist_ok=True)

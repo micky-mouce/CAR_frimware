@@ -2,9 +2,9 @@
   "date": "2026-12-03",
   "timezone": "Asia/Shanghai",
   "rollback_commit": "3685a0b",
-  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261203-221514-030609",
-  "backup_sha256": "3841f184954e7b7ad47e39e95df5ded8ec1dd6188af144ef686cdbca6e0b64ed",
-  "firmware_sha256": "ac9023adfbded216b80606552f11bda823770ad0e9bbb00bc05c94a75609ef76",
+  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261203-222420-707817",
+  "backup_sha256": "347ad2efd669db2493e5cdace9ab2395c877935046e9e430b3094c3ccc7e01fa",
+  "firmware_sha256": "1b8edc5fb0e1a21d6028711e2e7f16267788255b092c42a5316c40f539c935fd",
   "firmware_bytes": 77188,
   "sectors_written": [
     0,
@@ -17,7 +17,7 @@
   "untouched_sectors_verified": true,
   "runtime_stopped_state_samples": 20,
   "encoder_counts_per_wheel_rev": 60000,
-  "default_speed_mm_s": 1000,
+  "default_speed_mm_s": 500,
   "ps2_pins": {
     "CLK": "PC0",
     "CS": "PC1",
@@ -25,8 +25,11 @@
     "DAT": "PC3"
   },
   "physical_motion_tested": false,
-  "previous_firmware_commit": "e335029",
+  "previous_firmware_commit": "ebd1486",
   "direction_reference_commit": "3685a0b",
   "rear_pwm_mapping_corrected": true,
-  "driver_direction_regression_passed": true
+  "driver_direction_regression_passed": true,
+  "max_wheel_target_speed_mm_s": 500,
+  "ps2_speed_setting_ceiling_mm_s": 500,
+  "proportional_wheel_speed_limit": true
 }

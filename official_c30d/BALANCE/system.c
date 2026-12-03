@@ -38,7 +38,7 @@ int Servo;
 
 //Default speed of remote control car, unit: mm/s
 //遥控小车的默认速度，单位：mm/s
-float RC_Velocity=1000; /* mm/s, user requested default */ 
+float RC_Velocity=500; /* mm/s, user requested default */ 
 
 //The Tank_Car CCD related variables
 //全向小车CCD相关变量

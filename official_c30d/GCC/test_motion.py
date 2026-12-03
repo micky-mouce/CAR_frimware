@@ -11,7 +11,7 @@ def fn(name):
     while level:
         level+=(s[i]=='{')-(s[i]=='}');i+=1
     return s[m.start():i]
-names=['target_limit_int','target_limit_float','float_abs','Smooth_control','Drive_Motor','Get_Velocity_Form_Encoder']+['Incremental_PI_'+c for c in 'ABCD']
+names=['target_limit_int','target_limit_float','float_abs','Smooth_control','Drive_Motor','Get_Velocity_Form_Encoder','PS2_Control']+['Incremental_PI_'+c for c in 'ABCD']
 pre=r'''
 #include <assert.h>
 #include <math.h>
@@ -26,6 +26,8 @@ struct {float A,B,C,D;} OriginalEncoder;
 struct {float VX,VY,VZ;} smooth_control;
 int Car_Mode=Mec_Car,Mode=PS2_Control_Mode,PS2_ON_Flag=1,RC_Lidar_Avoid_FLAG=0,Lidar_Success_Receive_flag=0,EN=1,Flag_Stop=0,Servo=0;
 float Move_X=1,Move_Y=0,Move_Z=0,Velocity_KP=700,Velocity_KI=700;
+float PS2_LX=128,PS2_LY=128,PS2_RX=128,PS2_KEY=0,RC_Velocity=500;
+#define PI 3.14159265359f
 float Axle_spacing=.085f,Wheel_spacing=.093f,Omni_turn_radiaus=.109f;
 float Encoder_precision=60000,Wheel_perimeter=.075f*3.14159265359f;
 #define CONTROL_FREQUENCY 100
@@ -45,10 +47,17 @@ static void mix(float x,float y,float z,float a,float b,float c,float d) {
 }
 int main(void) {
     float k=Axle_spacing+Wheel_spacing;
-    mix(1,0,0,1,1,1,1);mix(-1,0,0,-1,-1,-1,-1);
-    mix(0,1,0,-1,1,1,-1);mix(0,-1,0,1,-1,-1,1);
+    mix(1,0,0,.5f,.5f,.5f,.5f);mix(-1,0,0,-.5f,-.5f,-.5f,-.5f);
+    mix(0,1,0,-.5f,.5f,.5f,-.5f);mix(0,-1,0,.5f,-.5f,-.5f,.5f);
     mix(0,0,1,-k,k,-k,k);
-    mix(.4f,.2f,.3f,.2f-.3f*k,.6f+.3f*k,.6f-.3f*k,.2f+.3f*k);
+    mix(.2f,.1f,.3f,.1f-.3f*k,.3f+.3f*k,.3f-.3f*k,.1f+.3f*k);
+    mix(1,1,0,0,.5f,.5f,0); /* combined directions cannot exceed wheel ceiling */
+    {float scale=.5f/(1+k);mix(1,0,1,(1-k)*scale,.5f,(1-k)*scale,.5f);}
+    {int i; PS2_LY=0; PS2_KEY=11; RC_Velocity=500;
+     for(i=0;i<30;i++)PS2_Control();
+     near(RC_Velocity,500);near(Move_X,.5f);near(MOTOR_A.Target,.5f);
+     PS2_LY=128;PS2_KEY=0;PS2_Control();Move_X=1;}
+
     Drive_Motor(0,0,0);near(MOTOR_A.Target,0);near(MOTOR_B.Target,0);
     counts[2]=600;counts[3]=-600;counts[4]=600;counts[5]=-600;
     Get_Velocity_Form_Encoder();
@@ -61,7 +70,7 @@ int main(void) {
     assert(Incremental_PI_C(0,1)==0);assert(Incremental_PI_D(0,1)==0);
     PS2_ON_Flag=1;Move_X=0;
     assert(Incremental_PI_A(.01f,0)==0);
-    puts("PASS: six directions, combined motion, immediate stop, 60000 CPR scaling, PI feedback and stop reset");
+    puts("PASS: 0.5 m/s ceiling, proportional combined-motion scaling, PS2 acceleration ceiling, directions, encoder and PI stop");
 }
 '''
 with tempfile.TemporaryDirectory() as td:
