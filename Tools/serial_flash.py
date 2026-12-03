@@ -68,7 +68,7 @@ def main():
     mode.add_argument('--flash', action='store_true', help='Backup sector 0, write, verify, start application')
     parser.add_argument('--port', help='UART1 device path, preferably /dev/serial/by-id/...')
     parser.add_argument('--baud', type=int, choices=(57600,115200), default=115200)
-    parser.add_argument('--file', type=Path, default=ROOT/'build-mecanum-keyboard/C30D_mecanum_keyboard.bin')
+    parser.add_argument('--file', type=Path, default=ROOT/'build-keyboard-ps2logic/C30D_mecanum_keyboard.bin')
     args = parser.parse_args()
     if not CACHE.is_dir():
         parser.error(f'Missing tool cache: {CACHE}')

@@ -1,7 +1,9 @@
 #ifndef C30D_MECANUM_TEST_H
 #define C30D_MECANUM_TEST_H
 #include <stdint.h>
+#ifndef MC_TEST_PWM
 #define MC_TEST_PWM 1200
+#endif
 typedef struct {
     uint8_t armed;
     uint8_t moving;

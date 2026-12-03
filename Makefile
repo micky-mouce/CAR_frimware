@@ -23,3 +23,7 @@ $(BUILD_DIR)/$(BINARY_NAME).elf: $(OBJECTS) GCC/stm32f407ve.ld
 $(BUILD_DIR)/$(BINARY_NAME).bin: $(BUILD_DIR)/$(BINARY_NAME).elf
 	$(OBJCOPY) -O binary $< $@
 -include $(OBJECTS:.o=.d)
+
+.PHONY: keyboard
+keyboard:
+	$(MAKE) BUILD_DIR=build-keyboard-ps2logic MAIN_SOURCE=User/mecanum_keyboard.c BINARY_NAME=C30D_mecanum_keyboard EXTRA_DEFS="-DC30D_MECANUM_TEST -DMC_TEST_PWM=3025" all

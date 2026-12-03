@@ -33,12 +33,12 @@ int main(void)
         arm();
         step(1,1,keys[a]); zero(); /* deadman required */
         step(1,1,r2|keys[a]); zero(); /* switching pause */
-        for(j=0;j<12;j++) step(1,1,r2|keys[a]);
+        for(j=0;j<40;j++) step(1,1,r2|keys[a]);
         for(i=0;i<4;i++) assert(s.pwm[i]==signs[a][i]*MC_TEST_PWM);
         step(1,1,0); zero(); /* immediate release */
     }
     arm();
-    for(j=0;j<14;j++) step(1,1,r2|0x1000|0x100); /* L2 reverses A */
+    for(j=0;j<40;j++) step(1,1,r2|0x1000|0x100); /* L2 reverses A */
     assert(s.pwm[0]==-MC_TEST_PWM);
     for(i=1;i<4;i++) assert(s.pwm[i]==0);
     step(1,1,r2|0x1000); zero(); /* reverse pause */
@@ -46,11 +46,11 @@ int main(void)
     step(0,1,0); zero(); assert(!s.armed);
     step(1,1,r2|0x10); zero(); assert(!s.armed);
     arm();
-    for(j=0;j<15;j++) step(1,1,r2|0x10);
+    for(j=0;j<40;j++) step(1,1,r2|0x10);
     assert(s.pwm[0]>0);
     step(1,0,r2|0x10); zero(); assert(!s.armed);
     arm();
-    for(j=0;j<15;j++) step(1,1,r2|0x10);
+    for(j=0;j<40;j++) step(1,1,r2|0x10);
     step(1,1,r2|0x10|0x08); zero(); assert(!s.armed); /* START */
     arm();
     for(j=0;j<1000;j++) step(1,1,r2|0x10);
@@ -61,7 +61,7 @@ int main(void)
     step(0,1,0); zero(); assert(!s.armed); /* still stops on link failure */
     arm();
     now=0xfffffff0u;
-    for(j=0;j<15;j++) step(1,1,r2|0x10);
+    for(j=0;j<40;j++) step(1,1,r2|0x10);
     assert(s.pwm[0]==MC_TEST_PWM); /* uint32 clock wrap */
     puts("PASS: X mixing, single wheels, reverse, deadman, release, faults, unlimited hold, clock wrap");
     return 0;
