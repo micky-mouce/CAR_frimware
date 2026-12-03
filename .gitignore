@@ -13,3 +13,9 @@ __pycache__/
 /build-mecanum-keyboard/
 /build-ps2/
 /serial-backups/
+
+# Keep rollback / installed images; ignore generated object and map files.
+/build-keyboard-ps2logic/*
+!/build-keyboard-ps2logic/C30D_mecanum_keyboard.bin
+/official_c30d/build/*
+!/official_c30d/build/C30D_R3_official.bin

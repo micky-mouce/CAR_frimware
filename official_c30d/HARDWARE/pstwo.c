@@ -1,0 +1,79 @@
+/* GPIO receiver adapter for the user's PC0/PC1/PC2/PC3 wiring.
+ * Clock timing and pull-ups match the previously verified CAR/Hardware/PS2.c.
+ * Official PS2_Control / Drive_Motor / PI remain the motion control path.
+ */
+#include "pstwo.h"
+
+u8 usb_ps2_ready=0;
+u8 Data[9];
+u16 Handkey;
+u16 MASK[]={1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
+int Strat=0;
+volatile u8 r3_ps2_valid;
+static u16 last_buttons;
+static u32 init_ms;
+#define CLK GPIO_Pin_0
+#define CS GPIO_Pin_1
+#define CMD GPIO_Pin_2
+#define DAT GPIO_Pin_3
+
+static void bus_delay(void) {
+    uint32_t start=DWT->CYCCNT;
+    while((uint32_t)(DWT->CYCCNT-start)<SystemCoreClock/1000000u*16u) {}
+}
+static u8 transfer(u8 value) {
+    u8 r=0,bit;
+    for(bit=0;bit<8;bit++) {
+        if(value&(1u<<bit)) GPIO_SetBits(GPIOC,CMD);
+        else GPIO_ResetBits(GPIOC,CMD);
+        GPIO_ResetBits(GPIOC,CLK); bus_delay();
+        GPIO_SetBits(GPIOC,CLK);
+        if(GPIO_ReadInputDataBit(GPIOC,DAT)) r|=1u<<bit;
+        bus_delay();
+    }
+    GPIO_SetBits(GPIOC,CMD); bus_delay();
+    return r;
+}
+void PS2_Init(void) {
+    GPIO_InitTypeDef io;
+    RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOC,ENABLE);
+    GPIO_SetBits(GPIOC,CLK|CS|CMD);
+    GPIO_StructInit(&io);
+    io.GPIO_Pin=CLK|CS|CMD; io.GPIO_Mode=GPIO_Mode_OUT;
+    io.GPIO_OType=GPIO_OType_PP; io.GPIO_Speed=GPIO_Speed_2MHz;
+    io.GPIO_PuPd=GPIO_PuPd_UP; GPIO_Init(GPIOC,&io);
+    io.GPIO_Pin=DAT;io.GPIO_Mode=GPIO_Mode_IN;GPIO_Init(GPIOC,&io);
+    CoreDebug->DEMCR|=CoreDebug_DEMCR_TRCENA_Msk;
+    DWT->CYCCNT=0;DWT->CTRL|=DWT_CTRL_CYCCNTENA_Msk;
+    init_ms=getSysTickCnt();
+}
+static void neutral(void) {
+    PS2_LX=PS2_LY=PS2_RX=PS2_RY=128;
+    PS2_KEY=0;PS2_ON_Flag=0;
+    Move_X=Move_Y=Move_Z=0;
+}
+void PS2_Read(void) {
+    u8 j,index;u16 buttons;
+    if(SysVal.Time_count<100 || (getSysTickCnt()-init_ms)<1000) {neutral();return;}
+    GPIO_ResetBits(GPIOC,CS);bus_delay();
+    for(j=0;j<9;j++) Data[j]=transfer(j==0?1:(j==1?0x42:0));
+    GPIO_SetBits(GPIOC,CS|CLK|CMD);
+    /* Digital packets have no valid analog axes; require an analog receiver. */
+    r3_ps2_valid=Data[2]==0x5a && (Data[1]==0x73 || Data[1]==0x79);
+    if(!r3_ps2_valid) {neutral();last_buttons=0;return;}
+    Handkey=((u16)Data[4]<<8)|Data[3];buttons=(u16)~Handkey;
+    PS2_LX=Data[7];PS2_LY=Data[8];PS2_RX=Data[5];PS2_RY=Data[6];
+    PS2_KEY=0;
+    for(index=0;index<16;index++) if(buttons&(1u<<index)) {PS2_KEY=index+1;break;}
+    if(!EN || (buttons&1u)) neutral(); /* hardware OFF / SELECT stop */
+    else if((buttons&8u) && !(last_buttons&8u) &&
+            PS2_LX>=108 && PS2_LX<=148 && PS2_LY>=108 && PS2_LY<=148 &&
+            PS2_RX>=108 && PS2_RX<=148 && SysVal.Time_count>=CONTROL_DELAY) {
+        PS2_ON_Flag=1;Mode=PS2_Control_Mode;
+    }
+    last_buttons=buttons;
+}
+void pstwo_task(void *unused) {
+    u32 wake=getSysTickCnt();(void)unused;
+    while(1) {vTaskDelayUntil(&wake,F2T(RATE_50_HZ));PS2_Read();}
+}
