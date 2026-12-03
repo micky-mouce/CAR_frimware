@@ -2,10 +2,10 @@
   "date": "2026-12-03",
   "timezone": "Asia/Shanghai",
   "rollback_commit": "3685a0b",
-  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261203-220138-124084",
-  "backup_sha256": "e4e8409ebb52d82dcfa2cfc5fc4c59224c6bde4c060caa285b4b0100bdc8d36e",
-  "firmware_sha256": "1f40ba4eb83eae93c63863785d16f8f25a4558e0ee9523007c059097e17a32a3",
-  "firmware_bytes": 77124,
+  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261203-221514-030609",
+  "backup_sha256": "3841f184954e7b7ad47e39e95df5ded8ec1dd6188af144ef686cdbca6e0b64ed",
+  "firmware_sha256": "ac9023adfbded216b80606552f11bda823770ad0e9bbb00bc05c94a75609ef76",
+  "firmware_bytes": 77188,
   "sectors_written": [
     0,
     1,
@@ -24,5 +24,9 @@
     "CMD": "PC2",
     "DAT": "PC3"
   },
-  "physical_motion_tested": false
+  "physical_motion_tested": false,
+  "previous_firmware_commit": "e335029",
+  "direction_reference_commit": "3685a0b",
+  "rear_pwm_mapping_corrected": true,
+  "driver_direction_regression_passed": true
 }

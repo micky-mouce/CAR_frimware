@@ -25,25 +25,26 @@
 
 /*------------------------------------*/
 
+/* Physical PWM channel order matches the verified pre-migration PS2 build. */
 /*--------Motor_C control pins--------*/
 #define PWM_PORTC1 GPIOE			 //PWMC
-#define PWM_PIN_C1 GPIO_Pin_11 //PWMC
-#define PWMC1 	  TIM1->CCR2	 //PWMC
+#define PWM_PIN_C1 GPIO_Pin_9 //PWMC
+#define PWMC1 	  TIM1->CCR1	 //PWMC
 
 #define PWM_PORTC2 GPIOE			 //PWMC
-#define PWM_PIN_C2 GPIO_Pin_9 //PWMC
-#define PWMC2 	  TIM1->CCR1	 //PWMC
+#define PWM_PIN_C2 GPIO_Pin_11 //PWMC
+#define PWMC2 	  TIM1->CCR2	 //PWMC
 
 /*------------------------------------*/
 
 /*--------Motor_D control pins--------*/
 #define PWM_PORTD1 GPIOE			 //PWMD
-#define PWM_PIN_D1 GPIO_Pin_14 //PWMD
-#define PWMD1 	  TIM1->CCR4	 //PWMD
+#define PWM_PIN_D1 GPIO_Pin_13 //PWMD
+#define PWMD1 	  TIM1->CCR3	 //PWMD
 
 #define PWM_PORTD2 GPIOE			 //PWMD
-#define PWM_PIN_D2 GPIO_Pin_13 //PWMD
-#define PWMD2 	  TIM1->CCR3	 //PWMD
+#define PWM_PIN_D2 GPIO_Pin_14 //PWMD
+#define PWMD2 	  TIM1->CCR4	 //PWMD
 
 /*------------------------------------*/
 #define EN     PDin(3)  

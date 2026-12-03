@@ -50,7 +50,7 @@ int main(void) {
     mix(0,0,1,-k,k,-k,k);
     mix(.4f,.2f,.3f,.2f-.3f*k,.6f+.3f*k,.6f-.3f*k,.2f+.3f*k);
     Drive_Motor(0,0,0);near(MOTOR_A.Target,0);near(MOTOR_B.Target,0);
-    counts[2]=600;counts[3]=-600;counts[4]=-600;counts[5]=600;
+    counts[2]=600;counts[3]=-600;counts[4]=600;counts[5]=-600;
     Get_Velocity_Form_Encoder();
     near(MOTOR_A.Encoder,Wheel_perimeter);near(MOTOR_B.Encoder,Wheel_perimeter);
     near(MOTOR_C.Encoder,Wheel_perimeter);near(MOTOR_D.Encoder,Wheel_perimeter);
