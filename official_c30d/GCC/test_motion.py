@@ -11,7 +11,7 @@ def fn(name):
     while level:
         level+=(s[i]=='{')-(s[i]=='}');i+=1
     return s[m.start():i]
-names=['target_limit_int','target_limit_float','float_abs','approach_speed','Smooth_control','Drive_Motor','Get_Velocity_Form_Encoder','PS2_Control']+['Incremental_PI_'+c for c in 'ABCD']
+names=['target_limit_int','target_limit_float','float_abs','Smooth_control','Drive_Motor','Get_Velocity_Form_Encoder','PS2_Control']+['Incremental_PI_'+c for c in 'ABCD']
 pre=r'''
 #include <assert.h>
 #include <math.h>

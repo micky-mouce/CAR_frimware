@@ -548,13 +548,11 @@ void PS2_Control(void)
 	
 	if(PS2_ON_Flag==1)
 	{
-        taskENTER_CRITICAL();
 	  //128 is the median.The definition of X and Y in the PS2 coordinate system is different from that in the ROS coordinate system
 	  //128为中值。PS2坐标系与ROS坐标系对X、Y的定义不一样
 		LY=-(PS2_LX-128);  
 		LX=-(PS2_LY-128); 
-		RY=-(PS2_RX-128);
-        taskEXIT_CRITICAL();
+		RY=-(PS2_RX-128); 
 		
 	  //Ignore small movements of the joystick //忽略摇杆小幅度动作
 		if(LX>-Threshold&&LX<Threshold)LX=0; 
@@ -1096,16 +1094,35 @@ Output  : none
 入口参数：三轴目标速度
 返回  值：无
 **************************************************************************/
-static float approach_speed(float current,float target,float step) {
-    if(target==0)return 0;
-    if(current<target-step)return current+step;
-    if(current>target+step)return current-step;
-    return target;
-}
-void Smooth_control(float vx,float vy,float vz) {
-    smooth_control.VX=approach_speed(smooth_control.VX,vx,.01f);
-    smooth_control.VY=approach_speed(smooth_control.VY,vy,.01f);
-    smooth_control.VZ=approach_speed(smooth_control.VZ,vz,.01f);
+
+void Smooth_control(float vx,float vy,float vz)
+{
+	float step=0.01;
+	
+	if(PS2_ON_Flag)
+	{
+		step=0.05;
+	}
+	else
+	{
+		step=0.01;
+	}
+	
+	if	   (vx>0) 	smooth_control.VX+=step;
+	else if(vx<0)		smooth_control.VX-=step;
+	else if(vx==0)	smooth_control.VX=smooth_control.VX*0.9f;
+	
+	if	   (vy>0)   smooth_control.VY+=step;
+	else if(vy<0)		smooth_control.VY-=step;
+	else if(vy==0)	smooth_control.VY=smooth_control.VY*0.9f;
+	
+	if	   (vz>0) 	smooth_control.VZ+=step;
+	else if(vz<0)		smooth_control.VZ-=step;
+	else if(vz==0)	smooth_control.VZ=smooth_control.VZ*0.9f;
+	
+	smooth_control.VX=target_limit_float(smooth_control.VX,-float_abs(vx),float_abs(vx));
+	smooth_control.VY=target_limit_float(smooth_control.VY,-float_abs(vy),float_abs(vy));
+	smooth_control.VZ=target_limit_float(smooth_control.VZ,-float_abs(vz),float_abs(vz));
 }
 /**************************************************************************
 Function: Floating-point data calculates the absolute value

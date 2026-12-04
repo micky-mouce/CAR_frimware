@@ -1,0 +1,14 @@
+Image 69572 bytes; sectors [0, 1, 2, 3, 4]
+C30D identified: ID=0x413, 512 KiB, ROM=0x31
+Backup 1/2: 128/512 KiB
+Backup 1/2: 256/512 KiB
+Backup 1/2: 384/512 KiB
+Backup 1/2: 512/512 KiB
+Backup 2/2: 128/512 KiB
+Backup 2/2: 256/512 KiB
+Backup 2/2: 384/512 KiB
+Backup 2/2: 512/512 KiB
+Backups verified: /home/micky/桌面/连接蓝牙/CAR/serial-backups/official-20261204-213244-803555; erasing sectors [0, 1, 2, 3, 4]
+Written; reading image back...
+PASS: firmware and untouched flash verified
+Application started

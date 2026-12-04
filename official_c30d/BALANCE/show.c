@@ -24,7 +24,7 @@ void show_task(void *pvParameters)
    {	
 		int i=0;
 		static int LowVoltage_1=0, LowVoltage_2=0;
-		vTaskDelayUntil(&lastWakeTime, F2T(RATE_25_HZ));//This task runs at 10Hz //此任务以10Hz的频率运行
+		vTaskDelayUntil(&lastWakeTime, F2T(RATE_10_HZ));//This task runs at 10Hz //此任务以10Hz的频率运行
 		
 		//开机时蜂鸣器短暂蜂鸣，开机提醒
 		//The buzzer will beep briefly when the machine is switched on
@@ -48,7 +48,7 @@ void show_task(void *pvParameters)
           (int)(MOTOR_A.Encoder*1000),(int)(MOTOR_B.Encoder*1000),(int)(MOTOR_C.Encoder*1000),(int)(MOTOR_D.Encoder*1000),
           (int)MOTOR_A.Motor_Pwm,(int)MOTOR_B.Motor_Pwm,(int)MOTOR_C.Motor_Pwm,(int)MOTOR_D.Motor_Pwm);
         static unsigned hw_divider;
-        if(++hw_divider>=5){hw_divider=0;
+        if(++hw_divider>=2){hw_divider=0;
         any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu,SRC=%u\r\n",
           (unsigned long)bench_cycles,(unsigned long)bench_dt,(unsigned)(Voltage*1000),(unsigned)bench_active,
           (unsigned long)PWMA1,(unsigned long)PWMA2,(unsigned long)PWMB1,(unsigned long)PWMB2,
@@ -78,7 +78,7 @@ void show_task(void *pvParameters)
 		else if(Voltage<10 && LowVoltage_2<2)LowVoltage_2++; //10V, when the car is not allowed to control, the buzzer will alarm the second time //10V，小车禁止控制时蜂鸣器第二次报警
 					
 		/* APP_Show(); */	 //Send data to the APP //向APP发送数据
-		if(hw_divider==0)oled_show(); //Tasks are displayed on the screen //显示屏显示任务
+		oled_show(); //Tasks are displayed on the screen //显示屏显示任务
    }
 }  
 
