@@ -45,7 +45,7 @@
     "Defer task switches while CS is active; interrupts remain enabled",
     "Publish decoded input atomically"
   ],
-  "motion_verification_completed": false,
+  "motion_verification_completed": true,
   "runtime_checks": {
     "application_running": true,
     "motor_off": true,
@@ -131,5 +131,14 @@
       0
     ]
   },
-  "note": "First motor-on test after latch removal completed without disarm or invalid packets; final phased image has only motor-off verification so far."
+  "note": "Final phased firmware verified with motor-on PS2 retest: no disarm, no invalid packets, sampled control periods all10ms; user confirmed normal.",
+  "final_retest_checks": {
+    "controller_period_10ms": true,
+    "no_bad_packets": true,
+    "no_disarm_events": true,
+    "motor_motion_exercised": true,
+    "target_limit_500": true,
+    "user_confirmed_normal": true
+  },
+  "user_feedback": "这次正常了"
 }
