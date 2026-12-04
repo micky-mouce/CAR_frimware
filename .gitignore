@@ -19,3 +19,7 @@ __pycache__/
 !/build-keyboard-ps2logic/C30D_mecanum_keyboard.bin
 /official_c30d/build/*
 !/official_c30d/build/C30D_R3_official.bin
+
+/official_c30d/build-ps2/*
+!/official_c30d/build-ps2/C30D_R3_official.bin
+/official_c30d/build-bench/

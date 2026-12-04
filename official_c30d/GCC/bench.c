@@ -29,6 +29,17 @@ static int numbers(char *s,long *values,int max){
  if(*end==0)return n;if(*end!=',')return -1;s=end+1;if(!*s)return -1;}
  return n;
 }
+#ifdef R3_PS2_CONTROL
+/* PS2 owns motion; UART accepts only an emergency disarm command. */
+void bench_poll(uint32_t now) {
+ char cmd[96];(void)now;
+ if(ready){
+  taskENTER_CRITICAL();memcpy(cmd,(const void*)line,sizeof(cmd));ready=0;taskEXIT_CRITICAL();
+  if(strcmp(cmd,"!STOP")==0)PS2_Disarm();
+ }
+ bench_active=0;
+}
+#else
 void bench_poll(uint32_t now) {
  char cmd[96];long v[8];int n;unsigned i;
  Motor_parameter *m[4]={&MOTOR_A,&MOTOR_B,&MOTOR_C,&MOTOR_D};
@@ -68,6 +79,8 @@ void bench_poll(uint32_t now) {
  }
  Move_X=bench_active?1:0;Move_Y=Move_Z=0;
 }
+#endif
+
 void bench_apply_pwm(void){
  Motor_parameter*m[4]={&MOTOR_A,&MOTOR_B,&MOTOR_C,&MOTOR_D};unsigned i;
  for(i=0;i<4;i++){m[i]->Motor_Pwm=bench_active&&(bench_mask&(1u<<i))?bench_value:0;wheel_pi_reset(i);}

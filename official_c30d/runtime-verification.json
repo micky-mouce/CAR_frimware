@@ -1,28 +1,32 @@
 {
   "passed": true,
-  "last": {
-    "MS": 90100,
-    "EN": 1,
-    "LINK": 0,
-    "CPR": 60000,
-    "SET": 500,
-    "TA": 0,
-    "TB": 0,
-    "TC": 0,
-    "TD": 0,
-    "VA": 0,
-    "VB": 0,
-    "VC": 0,
-    "VD": 0,
-    "PA": 0,
-    "PB": 0,
-    "PC": 0,
-    "PD": 0
+  "checks": {
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
   },
-  "hardware": {
-    "N": 9001,
+  "last_handset": {
+    "kind": "R3PS",
+    "ID": 115,
+    "ACK": 90,
+    "VALID": 1,
+    "LX": 128,
+    "LY": 127,
+    "RX": 128,
+    "RY": 127,
+    "KEY": 0,
+    "AGE": 12
+  },
+  "last_hardware": {
+    "kind": "R3HW",
+    "N": 8041,
     "DT": 10,
-    "V": 11072,
+    "V": 10974,
     "B": 0,
     "A1": 0,
     "A2": 0,
@@ -35,16 +39,8 @@
     "R1": 16799,
     "R9": 16799,
     "R10": 16799,
-    "R11": 16799
+    "R11": 16799,
+    "SRC": 1
   },
-  "gains": {
-    "KPA": 10000,
-    "KIA": 1500,
-    "KPB": 10000,
-    "KIB": 1500,
-    "KPC": 10000,
-    "KIC": 1500,
-    "KPD": 10000,
-    "KID": 1500
-  }
+  "motor_motion_test_performed": false
 }

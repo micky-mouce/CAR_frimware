@@ -1,0 +1,1 @@
+PS2 controls this firmware; serial motion is disabled

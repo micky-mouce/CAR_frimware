@@ -49,14 +49,20 @@ void show_task(void *pvParameters)
           (int)MOTOR_A.Motor_Pwm,(int)MOTOR_B.Motor_Pwm,(int)MOTOR_C.Motor_Pwm,(int)MOTOR_D.Motor_Pwm);
         static unsigned hw_divider;
         if(++hw_divider>=10){hw_divider=0;
-        any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu\r\n",
+        any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu,SRC=%u\r\n",
           (unsigned long)bench_cycles,(unsigned long)bench_dt,(unsigned)(Voltage*1000),(unsigned)bench_active,
           (unsigned long)PWMA1,(unsigned long)PWMA2,(unsigned long)PWMB1,(unsigned long)PWMB2,
           (unsigned long)PWMC1,(unsigned long)PWMC2,(unsigned long)PWMD1,(unsigned long)PWMD2,
-          (unsigned long)TIM1->ARR,(unsigned long)TIM9->ARR,(unsigned long)TIM10->ARR,(unsigned long)TIM11->ARR);
+          (unsigned long)TIM1->ARR,(unsigned long)TIM9->ARR,(unsigned long)TIM10->ARR,(unsigned long)TIM11->ARR,(unsigned)R3_CONTROL_SOURCE);
         any_printf(USART1,"R3PI,KPA=%u,KIA=%u,KPB=%u,KIB=%u,KPC=%u,KIC=%u,KPD=%u,KID=%u\r\n",
           (unsigned)wheel_pi[0].kp,(unsigned)wheel_pi[0].ki,(unsigned)wheel_pi[1].kp,(unsigned)wheel_pi[1].ki,
           (unsigned)wheel_pi[2].kp,(unsigned)wheel_pi[2].ki,(unsigned)wheel_pi[3].kp,(unsigned)wheel_pi[3].ki);
+#ifdef R3_PS2_CONTROL
+        any_printf(USART1,"R3PS,ID=%u,ACK=%u,VALID=%u,LX=%u,LY=%u,RX=%u,RY=%u,KEY=%u,AGE=%lu\r\n",
+          (unsigned)Data[1],(unsigned)Data[2],(unsigned)r3_ps2_valid,(unsigned)PS2_LX,(unsigned)PS2_LY,(unsigned)PS2_RX,(unsigned)PS2_RY,
+          (unsigned)PS2_KEY,(unsigned long)(getSysTickCnt()-r3_ps2_last_ms));
+#endif
+
 
         }
 		Voltage_All=0;
@@ -448,7 +454,13 @@ void oled_show(void)
 	   else if(Mode==Lidar_Avoid_Mode)     OLED_ShowString(0,50,"AVO");
 	   else if(Mode==Lidar_Follow_Mode) OLED_ShowString(0,50,"Fol");
 	   else if(Mode==Lidar_Along_Mode) OLED_ShowString(0,50,"Alo");
-	   else if(Mode==PS2_Control_Mode) OLED_ShowString(0,50,"SER");
+	   else if(Mode==PS2_Control_Mode) {
+#ifdef R3_PS2_CONTROL
+             OLED_ShowString(0,50,"PS2");
+#else
+             OLED_ShowString(0,50,"SER");
+#endif
+         }
 		 else if(Mode==APP_Control_Mode)OLED_ShowString(0,50,"APP");
 	
 			

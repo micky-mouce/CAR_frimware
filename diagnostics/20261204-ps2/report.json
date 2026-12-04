@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-04",
+  "mode": "PS2 with calibrated wheel controllers",
+  "calibration_commit": "d9331d3",
+  "calibrated_controller_source_unchanged": true,
+  "ps2_pins": {
+    "CLK": "PC0",
+    "CS": "PC1",
+    "CMD": "PC2",
+    "DAT": "PC3"
+  },
+  "encoder_counts_per_rev": 60000,
+  "max_wheel_target_mm_s": 500,
+  "translational_smoothing_step_m_s": 0.01,
+  "control_period_ms": 10,
+  "control_task_priority": 5,
+  "ps2_task_priority": 4,
+  "observed_period_counts": {
+    "10": 40
+  },
+  "runtime_checks": {
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
+  },
+  "last_handset": {
+    "kind": "R3PS",
+    "ID": 115,
+    "ACK": 90,
+    "VALID": 1,
+    "LX": 128,
+    "LY": 127,
+    "RX": 128,
+    "RY": 127,
+    "KEY": 0,
+    "AGE": 12
+  },
+  "serial_motion_disabled_verified": true,
+  "serial_stop_verified": true,
+  "physical_motor_motion_test_performed": false,
+  "flash_readback_verified": true,
+  "untouched_sectors_verified": true,
+  "firmware_sha256": "d12ba2acbc252c56dbc503f1849586b4df78c0760672798feafc79585a5e1681",
+  "firmware_bytes": 69388,
+  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261204-205443-527554"
+}

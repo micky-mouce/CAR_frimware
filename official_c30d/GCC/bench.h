@@ -2,6 +2,11 @@
 #define R3_BENCH_H
 #include <stdint.h>
 #include "wheel_pi.h"
+#ifdef R3_PS2_CONTROL
+#define R3_CONTROL_SOURCE 1
+#else
+#define R3_CONTROL_SOURCE 0
+#endif
 extern volatile uint8_t bench_active;
 extern uint32_t bench_cycles,bench_dt;
 extern unsigned bench_mode,bench_mask;

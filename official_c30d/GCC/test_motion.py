@@ -17,6 +17,8 @@ pre=r'''
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
+#define taskENTER_CRITICAL()
+#define taskEXIT_CRITICAL()
 typedef uint8_t u8;typedef uint32_t u32;
 enum {Mec_Car,Omni_Car,Akm_Car,Diff_Car,FourWheel_Car,Tank_Car};
 enum {PS2_Control_Mode=1,APP_Control_Mode=0};

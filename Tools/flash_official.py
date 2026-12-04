@@ -73,7 +73,7 @@ def program(boot,data,folder):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port')
-    parser.add_argument('--file',type=Path,default=ROOT/'official_c30d/build/C30D_R3_official.bin')
+    parser.add_argument('--file',type=Path,default=ROOT/'official_c30d/build-ps2/C30D_R3_official.bin')
     parser.add_argument('--baud',type=int,choices=(57600,115200),default=115200)
     parser.add_argument('--flash',action='store_true')
     args=parser.parse_args()

@@ -43,6 +43,7 @@ def main():
   if not hw or latest.get('CPR')!=60000:raise RuntimeError('Compatible serial test firmware not identified')
   if args.stop:send('!STOP');read(.3)
   elif args.speed is not None:
+   if hw.get('SRC',0)==1:raise RuntimeError('PS2 controls this firmware; serial motion is disabled')
    if latest.get('EN')!=1 or hw.get('V',0)<10000:raise RuntimeError('Motor enable or battery voltage not ready')
    send('!STOP');read(.5)
    mask=15 if args.wheel=='all' else 1<<'ABCD'.index(args.wheel)

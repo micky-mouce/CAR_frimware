@@ -234,7 +234,14 @@ void Balance_task(void *pvParameters)
 			Buzzer_Alarm(0);
         { static u32 last=0; u32 now=getSysTickCnt();bench_dt=now-last;last=now;bench_cycles++; }
         bench_poll(getSysTickCnt());
+#ifdef R3_PS2_CONTROL
+        PS2_CheckTimeout(getSysTickCnt());
+        if(fabsf(MOTOR_A.Encoder)>.65f || fabsf(MOTOR_B.Encoder)>.65f ||
+           fabsf(MOTOR_C.Encoder)>.65f || fabsf(MOTOR_D.Encoder)>.65f)PS2_Disarm();
+        PS2_Control();
+#else
         /* bench_poll assigns per-wheel targets */
+#endif
 		//If there is no abnormity in the battery voltage, and the enable switch is in the ON position,
 		//and the software failure flag is 0
 		//如果电池电压不存在异常，而且使能开关在ON档位，而且软件失能标志位为0
@@ -243,8 +250,13 @@ void Balance_task(void *pvParameters)
 			 //Speed closed-loop control to calculate the PWM value of each motor, 
 			 //PWM represents the actual wheel speed					 
 			 //速度闭环控制计算各电机PWM值，PWM代表车轮实际转速
+#ifndef R3_PS2_CONTROL
              if(bench_mode==2)bench_apply_pwm();
-             else {
+#endif
+#ifndef R3_PS2_CONTROL
+             else
+#endif
+             {
                  MOTOR_A.Motor_Pwm=wheel_pi_update(0,MOTOR_A.Encoder,MOTOR_A.Target,1);
                  MOTOR_B.Motor_Pwm=wheel_pi_update(1,MOTOR_B.Encoder,MOTOR_B.Target,1);
                  MOTOR_C.Motor_Pwm=wheel_pi_update(2,MOTOR_C.Encoder,MOTOR_C.Target,1);
@@ -265,7 +277,14 @@ void Balance_task(void *pvParameters)
 		 }
 		 //If Turn_Off(Voltage) returns to 1, the car is not allowed to move, and the PWM value is set to 0
 		 //如果Turn_Off(Voltage)返回值为1，不允许控制小车进行运动，PWM值设置为0
-		 else	Set_Pwm(0,0,0,0,0); 
+         else {
+             unsigned i;
+             for(i=0;i<4;i++)wheel_pi_reset(i);
+             MOTOR_A.Target=MOTOR_B.Target=MOTOR_C.Target=MOTOR_D.Target=0;
+             MOTOR_A.Motor_Pwm=MOTOR_B.Motor_Pwm=MOTOR_C.Motor_Pwm=MOTOR_D.Motor_Pwm=0;
+             smooth_control.VX=smooth_control.VY=smooth_control.VZ=0;
+             Set_Pwm(0,0,0,0,0);
+         }
 			 	
 	}  
 }
@@ -529,11 +548,13 @@ void PS2_Control(void)
 	
 	if(PS2_ON_Flag==1)
 	{
+        taskENTER_CRITICAL();
 	  //128 is the median.The definition of X and Y in the PS2 coordinate system is different from that in the ROS coordinate system
 	  //128为中值。PS2坐标系与ROS坐标系对X、Y的定义不一样
 		LY=-(PS2_LX-128);  
 		LX=-(PS2_LY-128); 
-		RY=-(PS2_RX-128); 
+		RY=-(PS2_RX-128);
+        taskEXIT_CRITICAL();
 		
 	  //Ignore small movements of the joystick //忽略摇杆小幅度动作
 		if(LX>-Threshold&&LX<Threshold)LX=0; 
@@ -1081,7 +1102,7 @@ void Smooth_control(float vx,float vy,float vz)
 	
 	if(PS2_ON_Flag)
 	{
-		step=0.05;
+		step=0.01; /* match calibrated 1 m/s^2 translational ramp */
 	}
 	else
 	{

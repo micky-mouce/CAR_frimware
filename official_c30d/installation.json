@@ -1,119 +1,51 @@
 {
   "date": "2026-12-04",
-  "timezone": "Asia/Shanghai",
-  "base_firmware_commit": "b9b32de",
-  "mode": "serial suspended-wheel calibration; PS2 motion disabled",
-  "firmware_sha256": "2bfbacd5ce7bce9370a2160683fa2640e1ec407863286337beca92a4200eb4a9",
-  "firmware_bytes": 62356,
-  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261204-203210-835154",
-  "backup_sha256": "dff03ee106cd99e1122a80c10d7a44c7c5442be0e1fc3c54ecc2f0f522e7d6ca",
-  "sectors_written": [
-    0,
-    1,
-    2,
-    3
-  ],
+  "mode": "PS2 with calibrated wheel controllers",
+  "calibration_commit": "d9331d3",
+  "calibrated_controller_source_unchanged": true,
+  "ps2_pins": {
+    "CLK": "PC0",
+    "CS": "PC1",
+    "CMD": "PC2",
+    "DAT": "PC3"
+  },
+  "encoder_counts_per_rev": 60000,
+  "max_wheel_target_mm_s": 500,
+  "translational_smoothing_step_m_s": 0.01,
+  "control_period_ms": 10,
+  "control_task_priority": 5,
+  "ps2_task_priority": 4,
+  "observed_period_counts": {
+    "10": 40
+  },
+  "runtime_checks": {
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
+  },
+  "last_handset": {
+    "kind": "R3PS",
+    "ID": 115,
+    "ACK": 90,
+    "VALID": 1,
+    "LX": 128,
+    "LY": 127,
+    "RX": 128,
+    "RY": 127,
+    "KEY": 0,
+    "AGE": 12
+  },
+  "serial_motion_disabled_verified": true,
+  "serial_stop_verified": true,
+  "physical_motor_motion_test_performed": false,
   "flash_readback_verified": true,
   "untouched_sectors_verified": true,
-  "encoder_counts_per_wheel_rev": 60000,
-  "max_wheel_target_speed_mm_s": 500,
-  "stable_continuous_speed_range_mm_s": [
-    30,
-    500
-  ],
-  "max_abs_steady_mean_error_mm_s": 0.5949999999999989,
-  "physical_suspended_wheel_tests_passed": true,
-  "ground_load_tested": false,
-  "final_zero_hardware_pwm_verified": true,
-  "parameters": {
-    "gains": [
-      [
-        10000,
-        1500
-      ],
-      [
-        10000,
-        1500
-      ],
-      [
-        10000,
-        1500
-      ],
-      [
-        10000,
-        1500
-      ]
-    ],
-    "ff": [
-      [
-        313,
-        12850,
-        360,
-        12920,
-        1000,
-        1200
-      ],
-      [
-        497,
-        13115,
-        526,
-        12988,
-        1200,
-        1500
-      ],
-      [
-        407,
-        12837,
-        548,
-        12823,
-        1050,
-        1400
-      ],
-      [
-        315,
-        12770,
-        344,
-        12743,
-        950,
-        1000
-      ]
-    ],
-    "low_gains": [
-      [
-        8000,
-        700
-      ],
-      [
-        10000,
-        1500
-      ],
-      [
-        5000,
-        500
-      ],
-      [
-        5000,
-        500
-      ]
-    ],
-    "run_floor_pwm": [
-      [
-        625,
-        625
-      ],
-      [
-        725,
-        775
-      ],
-      [
-        725,
-        775
-      ],
-      [
-        575,
-        575
-      ]
-    ],
-    "low_gain_threshold_m_s": 0.08
-  }
+  "firmware_sha256": "d12ba2acbc252c56dbc503f1849586b4df78c0760672798feafc79585a5e1681",
+  "firmware_bytes": 69388,
+  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261204-205443-527554"
 }

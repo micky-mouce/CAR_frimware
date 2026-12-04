@@ -54,6 +54,12 @@ extern int Strat;
 
 
 void USB_PS2_Read(void);
+extern volatile u8 r3_ps2_valid;
+extern volatile u32 r3_ps2_last_ms;
+void PS2_Disarm(void);
+void PS2_ResetInput(void);
+void PS2_ProcessPacket(const u8 packet[9],u32 now,u8 enabled);
+void PS2_CheckTimeout(u32 now);
 void PS2_Read(void);
 void PS2_Init(void);
 u8 PS2_RedLight(void);   
