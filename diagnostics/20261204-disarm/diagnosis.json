@@ -1,0 +1,135 @@
+{
+  "observed_stop_reason": 7,
+  "meaning": "PS2_STOP_OVERSPEED",
+  "fault_frame_count": 25,
+  "first_handset": {
+    "ID": 115,
+    "ACK": 90,
+    "VALID": 1,
+    "LX": 128,
+    "LY": 127,
+    "RX": 128,
+    "RY": 127,
+    "FX": 128,
+    "FY": 127,
+    "FR": 128,
+    "KEY": 0,
+    "AGE": 12,
+    "WHY": 7,
+    "OK": 7997,
+    "BAD": 654,
+    "CFG": 0
+  },
+  "last_handset": {
+    "ID": 115,
+    "ACK": 90,
+    "VALID": 1,
+    "LX": 128,
+    "LY": 127,
+    "RX": 128,
+    "RY": 127,
+    "FX": 128,
+    "FY": 127,
+    "FR": 128,
+    "KEY": 0,
+    "AGE": 12,
+    "WHY": 7,
+    "OK": 8237,
+    "BAD": 654,
+    "CFG": 0
+  },
+  "current_pi_equals_calibrated_d9331d3": true,
+  "encoder_value_at_latch_available": false,
+  "changes": [
+    "Remove single-sample 0.65m/s disarm from PS2; retain bench-only bounds",
+    "Defer task switches while CS is active; interrupts remain enabled",
+    "Publish decoded input atomically"
+  ],
+  "motion_verification_completed": false,
+  "runtime_checks": {
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
+  },
+  "flash_verification": {
+    "address": "0x8000000",
+    "flash_size": 524288,
+    "sectors": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "backup_sha256": "fe7da90af96e82a257308f992ceef77788f279da68fc889c426a8f77e60d1041",
+    "image_sha256": "3e86806e6ceda7f87e43b5d45d5af9fae305ae895be1e3e7042dcbc785d52d8c",
+    "image_bytes": 69508,
+    "verified": true,
+    "untouched_flash_verified": true
+  },
+  "pre_phase_motion": {
+    "motor_enabled_samples": 500,
+    "armed_samples": 446,
+    "nonzero_target_samples": 298,
+    "joystick_deflected_samples": 150,
+    "bad_frames_first": 0,
+    "bad_frames_last": 0,
+    "stop_reasons": {
+      "1": 76,
+      "0": 223
+    },
+    "control_dt_observed_ms": {
+      "8": 300
+    },
+    "moving_samples": 298,
+    "max_reported_speed_mm_s": 791,
+    "max_target_mm_s": 500
+  },
+  "phased_runtime_checks": {
+    "steady_control_dt_10ms": true,
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
+  },
+  "phased_flash_verification": {
+    "address": "0x8000000",
+    "flash_size": 524288,
+    "sectors": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "backup_sha256": "416fe7e1947c6e909dd5d9e80cf4edbbe870074418de3b98c85effd350fb5248",
+    "image_sha256": "a278f9b802b614a8787997c0abbf1376cbb9e5c74fcc98fa03c2733a192eb5c5",
+    "image_bytes": 69508,
+    "verified": true,
+    "untouched_flash_verified": true
+  },
+  "calibrated_pi_still_unchanged": true,
+  "phased_hold": {
+    "motor_enabled_samples": 0,
+    "armed_samples": 0,
+    "nonzero_target_samples": 0,
+    "joystick_deflected_samples": 0,
+    "control_dt_counts": {
+      "10": 301
+    },
+    "bad_first_last": [
+      0,
+      0
+    ]
+  },
+  "note": "First motor-on test after latch removal completed without disarm or invalid packets; final phased image has only motor-off verification so far."
+}

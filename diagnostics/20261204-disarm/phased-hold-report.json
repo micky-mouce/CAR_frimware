@@ -1,0 +1,13 @@
+{
+  "motor_enabled_samples": 0,
+  "armed_samples": 0,
+  "nonzero_target_samples": 0,
+  "joystick_deflected_samples": 0,
+  "control_dt_counts": {
+    "10": 301
+  },
+  "bad_first_last": [
+    0,
+    0
+  ]
+}

@@ -100,13 +100,24 @@ void PS2_CheckTimeout(u32 now) {
 void PS2_Read(void) {
     u8 j;
     if(SysVal.Time_count<100 || getSysTickCnt()-init_ms<1000){PS2_ResetInput();return;}
+    /* Match the original bare-metal driver: a frame cannot be time-sliced.
+     * IRQs (including SysTick/UART) stay enabled; defer task switches only. */
+    vTaskSuspendAll();
     GPIO_ResetBits(GPIOC,CS);bus_delay();
     for(j=0;j<9;j++)Data[j]=transfer(j==0?1:(j==1?0x42:0));
     GPIO_SetBits(GPIOC,CS|CLK|CMD);
+    xTaskResumeAll();
+    /* Publish axes, buttons and arming as one coherent input update. */
+    taskENTER_CRITICAL();
     PS2_ProcessPacket(Data,getSysTickCnt(),EN!=0);
+    taskEXIT_CRITICAL();
 }
 void pstwo_task(void *unused) {
-    u32 wake=getSysTickCnt();(void)unused;
+    u32 wake,period=F2T(RATE_50_HZ),now=getSysTickCnt();(void)unused;
+    /* Poll at 5,25,45... ms: the ~2.5 ms wire frame fits between the
+     * 100 Hz encoder/control samples at 0,10,20... ms. */
+    vTaskDelay((period+period/4u-now%period)%period);
+    wake=getSysTickCnt();
     while(1) {
         vTaskDelayUntil(&wake,F2T(RATE_50_HZ));
 #ifdef R3_PS2_CONTROL

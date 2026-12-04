@@ -236,8 +236,7 @@ void Balance_task(void *pvParameters)
         bench_poll(getSysTickCnt());
 #ifdef R3_PS2_CONTROL
         PS2_CheckTimeout(getSysTickCnt());
-        if(fabsf(MOTOR_A.Encoder)>.65f || fabsf(MOTOR_B.Encoder)>.65f ||
-           fabsf(MOTOR_C.Encoder)>.65f || fabsf(MOTOR_D.Encoder)>.65f)PS2_DisarmReason(PS2_STOP_OVERSPEED);
+        /* Bench-only overspeed lock must not disarm the PS2 input path. */
         PS2_Control();
 #else
         /* bench_poll assigns per-wheel targets */

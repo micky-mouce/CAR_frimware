@@ -1,0 +1,18 @@
+{
+  "motor_enabled_samples": 500,
+  "armed_samples": 446,
+  "nonzero_target_samples": 298,
+  "joystick_deflected_samples": 150,
+  "bad_frames_first": 0,
+  "bad_frames_last": 0,
+  "stop_reasons": {
+    "1": 76,
+    "0": 223
+  },
+  "control_dt_observed_ms": {
+    "8": 300
+  },
+  "moving_samples": 298,
+  "max_reported_speed_mm_s": 791,
+  "max_target_mm_s": 500
+}
