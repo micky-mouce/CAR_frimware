@@ -1,0 +1,29 @@
+{
+  "before": {
+    "ps2_samples": 75,
+    "ids": [
+      65
+    ],
+    "valid_samples": 0
+  },
+  "after": {
+    "valid_analog_samples": 223,
+    "bad_frames_end": 0,
+    "configurations": 1,
+    "axis_movement_observed": false
+  },
+  "runtime_checks": {
+    "application_running": true,
+    "motor_off": true,
+    "params_60000_500": true,
+    "zero_targets_and_pwm": true,
+    "zero_hardware_pwm": true,
+    "ps2_control_selected": true,
+    "calibrated_high_gains": true,
+    "valid_ps2_analog_packets": true
+  },
+  "calibrated_pi_unchanged": true,
+  "image_sha256": "030e97c7819d01652597a4418a147554b141f74e485e48a9d79cbf62fb599a8f",
+  "hardware_fixed_hold_test_completed": false,
+  "motor_motion_test_performed": false
+}

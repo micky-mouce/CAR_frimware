@@ -54,6 +54,12 @@ extern int Strat;
 
 
 void USB_PS2_Read(void);
+enum {PS2_STOP_NONE=0,PS2_STOP_BOOT=1,PS2_STOP_MOTOR=2,PS2_STOP_SELECT=3,
+      PS2_STOP_FRAME=4,PS2_STOP_TIMEOUT=5,PS2_STOP_SERIAL=6,PS2_STOP_OVERSPEED=7,PS2_STOP_CONFIG=8};
+extern volatile u8 r3_ps2_reason;
+extern volatile u32 r3_ps2_good_frames,r3_ps2_bad_frames,r3_ps2_config_count;
+extern u8 r3_ps2_raw[4];
+void PS2_DisarmReason(u8 reason);
 extern volatile u8 r3_ps2_valid;
 extern volatile u32 r3_ps2_last_ms;
 void PS2_Disarm(void);

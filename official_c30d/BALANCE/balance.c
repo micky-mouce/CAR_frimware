@@ -237,7 +237,7 @@ void Balance_task(void *pvParameters)
 #ifdef R3_PS2_CONTROL
         PS2_CheckTimeout(getSysTickCnt());
         if(fabsf(MOTOR_A.Encoder)>.65f || fabsf(MOTOR_B.Encoder)>.65f ||
-           fabsf(MOTOR_C.Encoder)>.65f || fabsf(MOTOR_D.Encoder)>.65f)PS2_Disarm();
+           fabsf(MOTOR_C.Encoder)>.65f || fabsf(MOTOR_D.Encoder)>.65f)PS2_DisarmReason(PS2_STOP_OVERSPEED);
         PS2_Control();
 #else
         /* bench_poll assigns per-wheel targets */
@@ -1096,34 +1096,16 @@ Output  : none
 入口参数：三轴目标速度
 返回  值：无
 **************************************************************************/
-void Smooth_control(float vx,float vy,float vz)
-{
-	float step=0.01;
-	
-	if(PS2_ON_Flag)
-	{
-		step=0.01; /* match calibrated 1 m/s^2 translational ramp */
-	}
-	else
-	{
-		step=0.01;
-	}
-	
-	if	   (vx>0) 	smooth_control.VX+=step;
-	else if(vx<0)		smooth_control.VX-=step;
-	else if(vx==0)	smooth_control.VX=smooth_control.VX*0.9f;
-	
-	if	   (vy>0)   smooth_control.VY+=step;
-	else if(vy<0)		smooth_control.VY-=step;
-	else if(vy==0)	smooth_control.VY=smooth_control.VY*0.9f;
-	
-	if	   (vz>0) 	smooth_control.VZ+=step;
-	else if(vz<0)		smooth_control.VZ-=step;
-	else if(vz==0)	smooth_control.VZ=smooth_control.VZ*0.9f;
-	
-	smooth_control.VX=target_limit_float(smooth_control.VX,-float_abs(vx),float_abs(vx));
-	smooth_control.VY=target_limit_float(smooth_control.VY,-float_abs(vy),float_abs(vy));
-	smooth_control.VZ=target_limit_float(smooth_control.VZ,-float_abs(vz),float_abs(vz));
+static float approach_speed(float current,float target,float step) {
+    if(target==0)return 0;
+    if(current<target-step)return current+step;
+    if(current>target+step)return current-step;
+    return target;
+}
+void Smooth_control(float vx,float vy,float vz) {
+    smooth_control.VX=approach_speed(smooth_control.VX,vx,.01f);
+    smooth_control.VY=approach_speed(smooth_control.VY,vy,.01f);
+    smooth_control.VZ=approach_speed(smooth_control.VZ,vz,.01f);
 }
 /**************************************************************************
 Function: Floating-point data calculates the absolute value
