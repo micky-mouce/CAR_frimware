@@ -1,0 +1,54 @@
+[
+  {
+    "wheel": "A",
+    "forward": {
+      "offset": 313,
+      "slope": 12850,
+      "start_pwm": 1000
+    },
+    "reverse": {
+      "offset": 360,
+      "slope": 12920,
+      "start_pwm": 1200
+    }
+  },
+  {
+    "wheel": "B",
+    "forward": {
+      "offset": 497,
+      "slope": 13115,
+      "start_pwm": 1200
+    },
+    "reverse": {
+      "offset": 526,
+      "slope": 12988,
+      "start_pwm": 1500
+    }
+  },
+  {
+    "wheel": "C",
+    "forward": {
+      "offset": 407,
+      "slope": 12837,
+      "start_pwm": 1050
+    },
+    "reverse": {
+      "offset": 548,
+      "slope": 12823,
+      "start_pwm": 1400
+    }
+  },
+  {
+    "wheel": "D",
+    "forward": {
+      "offset": 315,
+      "slope": 12770,
+      "start_pwm": 950
+    },
+    "reverse": {
+      "offset": 344,
+      "slope": 12743,
+      "start_pwm": 1000
+    }
+  }
+]

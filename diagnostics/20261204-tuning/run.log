@@ -1,0 +1,45 @@
+READY {"N": 1201, "DT": 10, "V": 11141, "B": 0, "A1": 0, "A2": 0, "B1": 0, "B2": 0, "C1": 0, "C2": 0, "D1": 0, "D2": 0, "R1": 16799, "R9": 16799, "R10": 16799, "R11": 16799}
+DEADZONE A forward start 950 sustain 600
+DEADZONE A reverse start 1150 sustain 600
+DEADZONE B forward start 1150 sustain 700
+DEADZONE B reverse start 1450 sustain 750
+DEADZONE C forward start 1000 sustain 700
+DEADZONE C reverse start 1350 sustain 750
+DEADZONE D forward start 900 sustain 550
+DEADZONE D reverse start 950 sustain 550
+CURVE forward 50 {"VA": 49.88, "VB": 49.84, "VC": 49.827, "VD": 49.667, "PA": 962.52, "PB": 1166.08, "PC": 1064.507, "PD": 952.72}
+CURVE forward 150 {"VA": 149.693, "VB": 149.76, "VC": 149.827, "VD": 149.613, "PA": 2231.28, "PB": 2451.053, "PC": 2316.12, "PD": 2227.773}
+CURVE forward 300 {"VA": 299.72, "VB": 299.827, "VC": 299.613, "VD": 299.747, "PA": 4149.827, "PB": 4409.893, "PC": 4234.12, "PD": 4130.573}
+CURVE forward 450 {"VA": 449.8, "VB": 449.987, "VC": 449.933, "VD": 449.853, "PA": 6102.52, "PB": 6413.68, "PC": 6198.413, "PD": 6067.12}
+Traceback (most recent call last):
+  File "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261204-tuning/calibrate.py", line 116, in <module>
+    rs=b.run('V',15,sign*speed,3.0,f'curve-{name}-{speed}')
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261204-tuning/calibrate.py", line 63, in run
+    rows.extend(self.read(.015))
+                ^^^^^^^^^^^^^^^
+  File "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261204-tuning/calibrate.py", line 35, in read
+    raise RuntimeError(f'Unexpected wheel feedback: {r}')
+RuntimeError: Unexpected wheel feedback: {'MS': 197540, 'EN': 1, 'LINK': 0, 'CPR': 60000, 'SET': 500, 'TA': 0, 'TB': 0, 'TC': 0, 'TD': 0, 'VA': 120, 'VB': 113, 'VC': 129, 'VD': 132, 'PA': 0, 'PB': 0, 'PC': 0, 'PD': 0}
+READY {"N": 26501, "DT": 10, "V": 11103, "B": 0, "A1": 0, "A2": 0, "B1": 0, "B2": 0, "C1": 0, "C2": 0, "D1": 0, "D2": 0, "R1": 16799, "R9": 16799, "R10": 16799, "R11": 16799}
+CURVE reverse 50 {"VA": -49.96, "VB": -49.8, "VC": -49.6, "VD": -49.507, "PA": -1022.853, "PB": -1201.173, "PC": -1207, "PD": -988.48}
+CURVE reverse 150 {"VA": -149.72, "VB": -149.867, "VC": -149.947, "VD": -149.667, "PA": -2275.507, "PB": -2446.467, "PC": -2445.453, "PD": -2236.12}
+CURVE reverse 300 {"VA": -299.653, "VB": -300, "VC": -299.84, "VD": -299.667, "PA": -4221.84, "PB": -4401.613, "PC": -4384.373, "PD": -4154.107}
+CURVE reverse 450 {"VA": -449.8, "VB": -449.88, "VC": -450.093, "VD": -449.773, "PA": -6181.8, "PB": -6389.667, "PC": -6331.893, "PD": -6083.667}
+FEEDFORWARD [{"wheel": "A", "forward": {"offset": 313, "slope": 12850, "start_pwm": 1000}, "reverse": {"offset": 360, "slope": 12920, "start_pwm": 1200}}, {"wheel": "B", "forward": {"offset": 497, "slope": 13115, "start_pwm": 1200}, "reverse": {"offset": 526, "slope": 12988, "start_pwm": 1500}}, {"wheel": "C", "forward": {"offset": 407, "slope": 12837, "start_pwm": 1050}, "reverse": {"offset": 548, "slope": 12823, "start_pwm": 1400}}, {"wheel": "D", "forward": {"offset": 315, "slope": 12770, "start_pwm": 950}, "reverse": {"offset": 344, "slope": 12743, "start_pwm": 1000}}]
+PI 700 700 {"A": {"mae": 12.972, "rms": 19.458, "peak_overshoot": 50, "peak_abs_error": 50, "score": 17.972}, "B": {"mae": 19.943, "rms": 27.518, "peak_overshoot": 66, "peak_abs_error": 66, "score": 26.543}, "C": {"mae": 18.378, "rms": 25.493, "peak_overshoot": 60, "peak_abs_error": 60, "score": 24.378}, "D": {"mae": 14.878, "rms": 21.407, "peak_overshoot": 50, "peak_abs_error": 50, "score": 19.878}}
+PI 700 300 {"A": {"mae": 15.171, "rms": 21.219, "peak_overshoot": 58, "peak_abs_error": 58, "score": 20.971}, "B": {"mae": 27.441, "rms": 33.136, "peak_overshoot": 74, "peak_abs_error": 74, "score": 34.841}, "C": {"mae": 20.702, "rms": 26.603, "peak_overshoot": 69, "peak_abs_error": 69, "score": 27.602}, "D": {"mae": 15.69, "rms": 21.761, "peak_overshoot": 58, "peak_abs_error": 58, "score": 21.49}}
+PI 1200 400 {"A": {"mae": 14.397, "rms": 19.942, "peak_overshoot": 51, "peak_abs_error": 51, "score": 19.497}, "B": {"mae": 18.409, "rms": 25.143, "peak_overshoot": 68, "peak_abs_error": 68, "score": 25.209}, "C": {"mae": 20.773, "rms": 26.4, "peak_overshoot": 60, "peak_abs_error": 60, "score": 26.773}, "D": {"mae": 14.372, "rms": 20.097, "peak_overshoot": 53, "peak_abs_error": 53, "score": 19.672}}
+PI 1800 500 {"A": {"mae": 13.11, "rms": 18.536, "peak_overshoot": 49, "peak_abs_error": 49, "score": 18.01}, "B": {"mae": 16.581, "rms": 23.445, "peak_overshoot": 64, "peak_abs_error": 64, "score": 22.981}, "C": {"mae": 17.813, "rms": 23.662, "peak_overshoot": 56, "peak_abs_error": 56, "score": 23.413}, "D": {"mae": 13.289, "rms": 18.829, "peak_overshoot": 50, "peak_abs_error": 50, "score": 18.289}}
+PI 2500 700 {"A": {"mae": 11.837, "rms": 17.208, "peak_overshoot": 45, "peak_abs_error": 45, "score": 16.337}, "B": {"mae": 19.339, "rms": 26.274, "peak_overshoot": 59, "peak_abs_error": 59, "score": 25.239}, "C": {"mae": 13.645, "rms": 19.963, "peak_overshoot": 53, "peak_abs_error": 53, "score": 18.945}, "D": {"mae": 11.808, "rms": 17.388, "peak_overshoot": 45, "peak_abs_error": 45, "score": 16.308}}
+PI 1000 1000 {"A": {"mae": 10.858, "rms": 17.07, "peak_overshoot": 45, "peak_abs_error": 45, "score": 15.358}, "B": {"mae": 14.423, "rms": 22.08, "peak_overshoot": 56, "peak_abs_error": 56, "score": 20.023}, "C": {"mae": 12.715, "rms": 19.857, "peak_overshoot": 50, "peak_abs_error": 50, "score": 17.715}, "D": {"mae": 10.841, "rms": 17.28, "peak_overshoot": 45, "peak_abs_error": 45, "score": 15.341}}
+SELECTED [(1000, 1000), (1000, 1000), (1000, 1000), (1000, 1000)]
+VALIDATE {"direction": "forward", "speed": 30, "mean": {"VA": 29.493, "VB": 29.533, "VC": 29.56, "VD": 29.453, "PA": 678.907, "PB": 847.2, "PC": 788.293, "PD": 680.653}}
+VALIDATE {"direction": "forward", "speed": 100, "mean": {"VA": 99.453, "VB": 99.52, "VC": 99.453, "VD": 99.507, "PA": 1555.213, "PB": 1746.813, "PC": 1645.667, "PD": 1555.16}}
+VALIDATE {"direction": "forward", "speed": 250, "mean": {"VA": 249.48, "VB": 249.6, "VC": 249.507, "VD": 249.467, "PA": 3470.693, "PB": 3721.52, "PC": 3562.653, "PD": 3462.24}}
+VALIDATE {"direction": "forward", "speed": 500, "mean": {"VA": 499.587, "VB": 499.747, "VC": 499.547, "VD": 499.667, "PA": 6749.933, "PB": 7042.44, "PC": 6846.547, "PD": 6708.92}}
+VALIDATE {"direction": "reverse", "speed": -30, "mean": {"VA": -29.72, "VB": -29.64, "VC": -29.6, "VD": -29.707, "PA": -769.8, "PB": -913.827, "PC": -928.56, "PD": -743.093}}
+VALIDATE {"direction": "reverse", "speed": -100, "mean": {"VA": -99.526, "VB": -99.658, "VC": -99.539, "VD": -99.526, "PA": -1607.566, "PB": -1801.776, "PC": -1766.526, "PD": -1597.461}}
+VALIDATE {"direction": "reverse", "speed": -250, "mean": {"VA": -249.507, "VB": -249.573, "VC": -249.64, "VD": -249.613, "PA": -3538.213, "PB": -3725.547, "PC": -3678.347, "PD": -3495.427}}
+VALIDATE {"direction": "reverse", "speed": -500, "mean": {"VA": -499.72, "VB": -499.72, "VC": -499.747, "VD": -499.653, "PA": -6814.507, "PB": -7017.347, "PC": -6946.32, "PD": -6729.387}}
+PASS: calibrated and timeout stop verified

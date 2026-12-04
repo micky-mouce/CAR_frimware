@@ -1,0 +1,1414 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "base_commit": "b9b32de",
+  "test_setup": "all four wheels suspended; approximately 11 V battery supply",
+  "mode": "serial test; PS2 motion disabled by user request",
+  "encoder_counts_per_wheel_rev": 60000,
+  "wheel_diameter_m": 0.075,
+  "control_period_ms": 10,
+  "pwm_period": 16799,
+  "pi_integral_unit": "PWM per m/s error per 10 ms control tick",
+  "parameters": {
+    "gains": [
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ]
+    ],
+    "ff": [
+      [
+        313,
+        12850,
+        360,
+        12920,
+        1000,
+        1200
+      ],
+      [
+        497,
+        13115,
+        526,
+        12988,
+        1200,
+        1500
+      ],
+      [
+        407,
+        12837,
+        548,
+        12823,
+        1050,
+        1400
+      ],
+      [
+        315,
+        12770,
+        344,
+        12743,
+        950,
+        1000
+      ]
+    ],
+    "low_gains": [
+      [
+        8000,
+        700
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        5000,
+        500
+      ],
+      [
+        5000,
+        500
+      ]
+    ],
+    "run_floor_pwm": [
+      [
+        625,
+        625
+      ],
+      [
+        725,
+        775
+      ],
+      [
+        725,
+        775
+      ],
+      [
+        575,
+        575
+      ]
+    ],
+    "low_gain_threshold_m_s": 0.08
+  },
+  "measured_deadzone": [
+    {
+      "wheel": "A",
+      "forward": {
+        "start_pwm": 950,
+        "sustain_pwm": 600,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 52.706
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1200,
+            "speed": 66.833
+          },
+          {
+            "pwm": 1150,
+            "speed": 66.333
+          },
+          {
+            "pwm": 1100,
+            "speed": 63.5
+          },
+          {
+            "pwm": 1050,
+            "speed": 58.714
+          },
+          {
+            "pwm": 1000,
+            "speed": 53.5
+          },
+          {
+            "pwm": 950,
+            "speed": 49.5
+          },
+          {
+            "pwm": 900,
+            "speed": 47.5
+          },
+          {
+            "pwm": 850,
+            "speed": 43.429
+          },
+          {
+            "pwm": 800,
+            "speed": 41
+          },
+          {
+            "pwm": 750,
+            "speed": 34.5
+          },
+          {
+            "pwm": 700,
+            "speed": 30.286
+          },
+          {
+            "pwm": 650,
+            "speed": 27.167
+          },
+          {
+            "pwm": 600,
+            "speed": 22.167
+          },
+          {
+            "pwm": 550,
+            "speed": 0
+          }
+        ]
+      },
+      "reverse": {
+        "start_pwm": 1150,
+        "sustain_pwm": 600,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 0
+          },
+          {
+            "pwm": 1100,
+            "speed": 0
+          },
+          {
+            "pwm": 1200,
+            "speed": 56.059
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1400,
+            "speed": 67.667
+          },
+          {
+            "pwm": 1350,
+            "speed": 72.286
+          },
+          {
+            "pwm": 1300,
+            "speed": 68.286
+          },
+          {
+            "pwm": 1250,
+            "speed": 68.5
+          },
+          {
+            "pwm": 1200,
+            "speed": 64.167
+          },
+          {
+            "pwm": 1150,
+            "speed": 59.714
+          },
+          {
+            "pwm": 1100,
+            "speed": 56.857
+          },
+          {
+            "pwm": 1050,
+            "speed": 51.833
+          },
+          {
+            "pwm": 1000,
+            "speed": 48.167
+          },
+          {
+            "pwm": 950,
+            "speed": 44.667
+          },
+          {
+            "pwm": 900,
+            "speed": 41.286
+          },
+          {
+            "pwm": 850,
+            "speed": 37.5
+          },
+          {
+            "pwm": 800,
+            "speed": 32.833
+          },
+          {
+            "pwm": 750,
+            "speed": 28.286
+          },
+          {
+            "pwm": 700,
+            "speed": 25.833
+          },
+          {
+            "pwm": 650,
+            "speed": 21.5
+          },
+          {
+            "pwm": 600,
+            "speed": 6.571
+          },
+          {
+            "pwm": 550,
+            "speed": 0
+          }
+        ]
+      }
+    },
+    {
+      "wheel": "B",
+      "forward": {
+        "start_pwm": 1150,
+        "sustain_pwm": 700,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 0
+          },
+          {
+            "pwm": 1100,
+            "speed": 0
+          },
+          {
+            "pwm": 1200,
+            "speed": 52.75
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1400,
+            "speed": 63
+          },
+          {
+            "pwm": 1350,
+            "speed": 67.333
+          },
+          {
+            "pwm": 1300,
+            "speed": 63
+          },
+          {
+            "pwm": 1250,
+            "speed": 61.429
+          },
+          {
+            "pwm": 1200,
+            "speed": 56.833
+          },
+          {
+            "pwm": 1150,
+            "speed": 53
+          },
+          {
+            "pwm": 1100,
+            "speed": 49.143
+          },
+          {
+            "pwm": 1050,
+            "speed": 45.571
+          },
+          {
+            "pwm": 1000,
+            "speed": 41.167
+          },
+          {
+            "pwm": 950,
+            "speed": 36.714
+          },
+          {
+            "pwm": 900,
+            "speed": 34.286
+          },
+          {
+            "pwm": 850,
+            "speed": 30.286
+          },
+          {
+            "pwm": 800,
+            "speed": 27.667
+          },
+          {
+            "pwm": 750,
+            "speed": 12.167
+          },
+          {
+            "pwm": 700,
+            "speed": 8.429
+          },
+          {
+            "pwm": 650,
+            "speed": 0
+          }
+        ]
+      },
+      "reverse": {
+        "start_pwm": 1450,
+        "sustain_pwm": 750,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 0
+          },
+          {
+            "pwm": 1100,
+            "speed": 0
+          },
+          {
+            "pwm": 1200,
+            "speed": 0
+          },
+          {
+            "pwm": 1300,
+            "speed": 0
+          },
+          {
+            "pwm": 1400,
+            "speed": 0
+          },
+          {
+            "pwm": 1500,
+            "speed": 63.588
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1700,
+            "speed": 75
+          },
+          {
+            "pwm": 1650,
+            "speed": 86
+          },
+          {
+            "pwm": 1600,
+            "speed": 82
+          },
+          {
+            "pwm": 1550,
+            "speed": 79.857
+          },
+          {
+            "pwm": 1500,
+            "speed": 76
+          },
+          {
+            "pwm": 1450,
+            "speed": 73.333
+          },
+          {
+            "pwm": 1400,
+            "speed": 67.857
+          },
+          {
+            "pwm": 1350,
+            "speed": 64
+          },
+          {
+            "pwm": 1300,
+            "speed": 61.833
+          },
+          {
+            "pwm": 1250,
+            "speed": 57.333
+          },
+          {
+            "pwm": 1200,
+            "speed": 54.429
+          },
+          {
+            "pwm": 1150,
+            "speed": 51.571
+          },
+          {
+            "pwm": 1100,
+            "speed": 46.5
+          },
+          {
+            "pwm": 1050,
+            "speed": 43.714
+          },
+          {
+            "pwm": 1000,
+            "speed": 40.429
+          },
+          {
+            "pwm": 950,
+            "speed": 35.5
+          },
+          {
+            "pwm": 900,
+            "speed": 32
+          },
+          {
+            "pwm": 850,
+            "speed": 30.833
+          },
+          {
+            "pwm": 800,
+            "speed": 21.333
+          },
+          {
+            "pwm": 750,
+            "speed": 18.667
+          }
+        ]
+      }
+    },
+    {
+      "wheel": "C",
+      "forward": {
+        "start_pwm": 1000,
+        "sustain_pwm": 700,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 42.812
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1250,
+            "speed": 55.333
+          },
+          {
+            "pwm": 1200,
+            "speed": 58.833
+          },
+          {
+            "pwm": 1150,
+            "speed": 55.714
+          },
+          {
+            "pwm": 1100,
+            "speed": 53.667
+          },
+          {
+            "pwm": 1050,
+            "speed": 48.167
+          },
+          {
+            "pwm": 1000,
+            "speed": 46.5
+          },
+          {
+            "pwm": 950,
+            "speed": 43
+          },
+          {
+            "pwm": 900,
+            "speed": 38
+          },
+          {
+            "pwm": 850,
+            "speed": 35.5
+          },
+          {
+            "pwm": 800,
+            "speed": 31.833
+          },
+          {
+            "pwm": 750,
+            "speed": 26.143
+          },
+          {
+            "pwm": 700,
+            "speed": 20.5
+          },
+          {
+            "pwm": 650,
+            "speed": 0.833
+          }
+        ]
+      },
+      "reverse": {
+        "start_pwm": 1350,
+        "sustain_pwm": 750,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 0
+          },
+          {
+            "pwm": 1100,
+            "speed": 0
+          },
+          {
+            "pwm": 1200,
+            "speed": 0
+          },
+          {
+            "pwm": 1300,
+            "speed": 0
+          },
+          {
+            "pwm": 1400,
+            "speed": 54.25
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1600,
+            "speed": 67.667
+          },
+          {
+            "pwm": 1550,
+            "speed": 76.5
+          },
+          {
+            "pwm": 1500,
+            "speed": 73.857
+          },
+          {
+            "pwm": 1450,
+            "speed": 70.5
+          },
+          {
+            "pwm": 1400,
+            "speed": 67.714
+          },
+          {
+            "pwm": 1350,
+            "speed": 65.571
+          },
+          {
+            "pwm": 1300,
+            "speed": 59.714
+          },
+          {
+            "pwm": 1250,
+            "speed": 56.167
+          },
+          {
+            "pwm": 1200,
+            "speed": 51.5
+          },
+          {
+            "pwm": 1150,
+            "speed": 48.667
+          },
+          {
+            "pwm": 1100,
+            "speed": 44.667
+          },
+          {
+            "pwm": 1050,
+            "speed": 41.857
+          },
+          {
+            "pwm": 1000,
+            "speed": 39
+          },
+          {
+            "pwm": 950,
+            "speed": 33.167
+          },
+          {
+            "pwm": 900,
+            "speed": 31.333
+          },
+          {
+            "pwm": 850,
+            "speed": 23.143
+          },
+          {
+            "pwm": 800,
+            "speed": 18.429
+          },
+          {
+            "pwm": 750,
+            "speed": 17
+          },
+          {
+            "pwm": 700,
+            "speed": 0.167
+          }
+        ]
+      }
+    },
+    {
+      "wheel": "D",
+      "forward": {
+        "start_pwm": 900,
+        "sustain_pwm": 550,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 43.706
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1150,
+            "speed": 62.286
+          },
+          {
+            "pwm": 1100,
+            "speed": 58.833
+          },
+          {
+            "pwm": 1050,
+            "speed": 56.833
+          },
+          {
+            "pwm": 1000,
+            "speed": 54.167
+          },
+          {
+            "pwm": 950,
+            "speed": 50.286
+          },
+          {
+            "pwm": 900,
+            "speed": 46.5
+          },
+          {
+            "pwm": 850,
+            "speed": 42
+          },
+          {
+            "pwm": 800,
+            "speed": 37.857
+          },
+          {
+            "pwm": 750,
+            "speed": 34.143
+          },
+          {
+            "pwm": 700,
+            "speed": 30
+          },
+          {
+            "pwm": 650,
+            "speed": 25.667
+          },
+          {
+            "pwm": 600,
+            "speed": 20.286
+          },
+          {
+            "pwm": 550,
+            "speed": 9.667
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          }
+        ]
+      },
+      "reverse": {
+        "start_pwm": 950,
+        "sustain_pwm": 550,
+        "trials": [
+          {
+            "pwm": 200,
+            "speed": 0
+          },
+          {
+            "pwm": 300,
+            "speed": 0
+          },
+          {
+            "pwm": 400,
+            "speed": 0
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          },
+          {
+            "pwm": 600,
+            "speed": 0
+          },
+          {
+            "pwm": 700,
+            "speed": 0
+          },
+          {
+            "pwm": 800,
+            "speed": 0
+          },
+          {
+            "pwm": 900,
+            "speed": 0
+          },
+          {
+            "pwm": 1000,
+            "speed": 47.125
+          }
+        ],
+        "descending": [
+          {
+            "pwm": 1200,
+            "speed": 62.167
+          },
+          {
+            "pwm": 1150,
+            "speed": 62.429
+          },
+          {
+            "pwm": 1100,
+            "speed": 58.167
+          },
+          {
+            "pwm": 1050,
+            "speed": 55
+          },
+          {
+            "pwm": 1000,
+            "speed": 50
+          },
+          {
+            "pwm": 950,
+            "speed": 48.5
+          },
+          {
+            "pwm": 900,
+            "speed": 43
+          },
+          {
+            "pwm": 850,
+            "speed": 40.667
+          },
+          {
+            "pwm": 800,
+            "speed": 36
+          },
+          {
+            "pwm": 750,
+            "speed": 31.167
+          },
+          {
+            "pwm": 700,
+            "speed": 26.5
+          },
+          {
+            "pwm": 650,
+            "speed": 22.167
+          },
+          {
+            "pwm": 600,
+            "speed": 18.667
+          },
+          {
+            "pwm": 550,
+            "speed": 3.333
+          },
+          {
+            "pwm": 500,
+            "speed": 0
+          }
+        ]
+      }
+    }
+  ],
+  "validated_continuous_speed_range_m_s": [
+    0.03,
+    0.5
+  ],
+  "max_abs_steady_mean_error_mm_s": 0.5949999999999989,
+  "very_low_speed_limit": "10 and 20 mm/s show stick-slip; not classified as stable continuous operation",
+  "validation": [
+    {
+      "direction": "forward",
+      "command_mm_s": 10,
+      "mean": {
+        "VA": 10.658,
+        "VB": 6.711,
+        "VC": 16.882,
+        "VD": 14.645,
+        "PA": 825.579,
+        "PB": 1393.816,
+        "PC": 1147.632,
+        "PD": 763.697
+      },
+      "stddev_mm_s": {
+        "A": 13.327,
+        "B": 14.05,
+        "C": 20.245,
+        "D": 17.141
+      },
+      "min_abs_speed_mm_s": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "direction": "forward",
+      "command_mm_s": 20,
+      "mean": {
+        "VA": 19.227,
+        "VB": 17.627,
+        "VC": 19.4,
+        "VD": 19.467,
+        "PA": 653.067,
+        "PB": 961.427,
+        "PC": 745.693,
+        "PD": 620.773
+      },
+      "stddev_mm_s": {
+        "A": 8.424,
+        "B": 12.187,
+        "C": 7.814,
+        "D": 7.596
+      },
+      "min_abs_speed_mm_s": {
+        "A": 6,
+        "B": 0,
+        "C": 9,
+        "D": 7
+      }
+    },
+    {
+      "direction": "forward",
+      "command_mm_s": 30,
+      "mean": {
+        "VA": 29.697,
+        "VB": 29.763,
+        "VC": 30.368,
+        "VD": 29.579,
+        "PA": 700.013,
+        "PB": 925.724,
+        "PC": 827.211,
+        "PD": 701
+      },
+      "stddev_mm_s": {
+        "A": 5.389,
+        "B": 5.232,
+        "C": 5.223,
+        "D": 4.815
+      },
+      "min_abs_speed_mm_s": {
+        "A": 21,
+        "B": 17,
+        "C": 21,
+        "D": 20
+      }
+    },
+    {
+      "direction": "forward",
+      "command_mm_s": 100,
+      "mean": {
+        "VA": 99.405,
+        "VB": 99.541,
+        "VC": 99.689,
+        "VD": 99.581,
+        "PA": 1589.027,
+        "PB": 1808.973,
+        "PC": 1691.351,
+        "PD": 1585.149
+      },
+      "stddev_mm_s": {
+        "A": 1.229,
+        "B": 1.348,
+        "C": 1.196,
+        "D": 1.103
+      },
+      "min_abs_speed_mm_s": {
+        "A": 96,
+        "B": 97,
+        "C": 97,
+        "D": 97
+      }
+    },
+    {
+      "direction": "forward",
+      "command_mm_s": 250,
+      "mean": {
+        "VA": 249.493,
+        "VB": 249.627,
+        "VC": 249.493,
+        "VD": 249.56,
+        "PA": 3520.907,
+        "PB": 3760.107,
+        "PC": 3622.32,
+        "PD": 3507
+      },
+      "stddev_mm_s": {
+        "A": 1.3,
+        "B": 1.043,
+        "C": 1.491,
+        "D": 1.169
+      },
+      "min_abs_speed_mm_s": {
+        "A": 246,
+        "B": 247,
+        "C": 246,
+        "D": 247
+      }
+    },
+    {
+      "direction": "forward",
+      "command_mm_s": 500,
+      "mean": {
+        "VA": 499.707,
+        "VB": 499.64,
+        "VC": 499.56,
+        "VD": 499.627,
+        "PA": 6783.48,
+        "PB": 7050.373,
+        "PC": 6902.787,
+        "PD": 6745.92
+      },
+      "stddev_mm_s": {
+        "A": 1.263,
+        "B": 1.079,
+        "C": 1.257,
+        "D": 1.186
+      },
+      "min_abs_speed_mm_s": {
+        "A": 497,
+        "B": 497,
+        "C": 497,
+        "D": 497
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -10,
+      "mean": {
+        "VA": -11.813,
+        "VB": -11.107,
+        "VC": -17.093,
+        "VD": -17.933,
+        "PA": -859.733,
+        "PB": -1085.093,
+        "PC": -1353.573,
+        "PD": -745.88
+      },
+      "stddev_mm_s": {
+        "A": 13.31,
+        "B": 14.438,
+        "C": 21.83,
+        "D": 15.932
+      },
+      "min_abs_speed_mm_s": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -20,
+      "mean": {
+        "VA": -18.627,
+        "VB": -19.453,
+        "VC": -20.547,
+        "VD": -19.307,
+        "PA": -680.053,
+        "PB": -869.333,
+        "PC": -956.48,
+        "PD": -643.053
+      },
+      "stddev_mm_s": {
+        "A": 8.721,
+        "B": 11.455,
+        "C": 15.447,
+        "D": 7.642
+      },
+      "min_abs_speed_mm_s": {
+        "A": 7,
+        "B": 0,
+        "C": 0,
+        "D": 7
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -30,
+      "mean": {
+        "VA": -29.592,
+        "VB": -29.618,
+        "VC": -29.658,
+        "VD": -29.5,
+        "PA": -742.961,
+        "PB": -865.566,
+        "PC": -872.026,
+        "PD": -716.816
+      },
+      "stddev_mm_s": {
+        "A": 5.41,
+        "B": 5.32,
+        "C": 6.961,
+        "D": 4.806
+      },
+      "min_abs_speed_mm_s": {
+        "A": 20,
+        "B": 18,
+        "C": 14,
+        "D": 21
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -100,
+      "mean": {
+        "VA": -99.52,
+        "VB": -99.587,
+        "VC": -99.613,
+        "VD": -99.733,
+        "PA": -1606.28,
+        "PB": -1779,
+        "PC": -1727.173,
+        "PD": -1595.693
+      },
+      "stddev_mm_s": {
+        "A": 1.188,
+        "B": 1.228,
+        "C": 2.007,
+        "D": 1.18
+      },
+      "min_abs_speed_mm_s": {
+        "A": 97,
+        "B": 98,
+        "C": 96,
+        "D": 97
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -250,
+      "mean": {
+        "VA": -249.587,
+        "VB": -249.653,
+        "VC": -249.653,
+        "VD": -249.64,
+        "PA": -3546.187,
+        "PB": -3722.973,
+        "PC": -3684.947,
+        "PD": -3506.653
+      },
+      "stddev_mm_s": {
+        "A": 1.263,
+        "B": 1.073,
+        "C": 1.606,
+        "D": 1.203
+      },
+      "min_abs_speed_mm_s": {
+        "A": 247,
+        "B": 247,
+        "C": 246,
+        "D": 247
+      }
+    },
+    {
+      "direction": "reverse",
+      "command_mm_s": -500,
+      "mean": {
+        "VA": -499.64,
+        "VB": -499.747,
+        "VC": -499.72,
+        "VD": -499.533,
+        "PA": -6838.947,
+        "PB": -7033.253,
+        "PC": -6970.547,
+        "PD": -6755.973
+      },
+      "stddev_mm_s": {
+        "A": 1.196,
+        "B": 1.097,
+        "C": 1.342,
+        "D": 1.543
+      },
+      "min_abs_speed_mm_s": {
+        "A": 497,
+        "B": 498,
+        "C": 497,
+        "D": 497
+      }
+    }
+  ],
+  "single_wheel_validation": [
+    {
+      "wheel": "A",
+      "mean": {
+        "VA": 99.661,
+        "VB": 0,
+        "VC": 0,
+        "VD": 0,
+        "PA": 1594.677,
+        "PB": 0,
+        "PC": 0,
+        "PD": 0
+      }
+    },
+    {
+      "wheel": "B",
+      "mean": {
+        "VA": 0,
+        "VB": 99.619,
+        "VC": 0,
+        "VD": 0,
+        "PA": 0,
+        "PB": 1838.016,
+        "PC": 0,
+        "PD": 0
+      }
+    },
+    {
+      "wheel": "C",
+      "mean": {
+        "VA": 0,
+        "VB": 0,
+        "VC": 99.556,
+        "VD": 0,
+        "PA": 0,
+        "PB": 0,
+        "PC": 1706.302,
+        "PD": 0
+      }
+    },
+    {
+      "wheel": "D",
+      "mean": {
+        "VA": 0,
+        "VB": 0,
+        "VC": 0,
+        "VD": 99.556,
+        "PA": 0,
+        "PB": 0,
+        "PC": 0,
+        "PD": 1583.46
+      }
+    }
+  ],
+  "timeout_and_zero_hardware_pwm": true,
+  "flash_sha256": "2bfbacd5ce7bce9370a2160683fa2640e1ec407863286337beca92a4200eb4a9",
+  "flash_bytes": 62356,
+  "flash_backup": "/home/micky/桌面/连接蓝牙/CAR/serial-backups/official-20261204-203210-835154",
+  "flash_readback_verified": true,
+  "normal_handheld_firmware_restored": false,
+  "final_wheels_stopped": true
+}

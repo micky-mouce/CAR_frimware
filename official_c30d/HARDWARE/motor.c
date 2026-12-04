@@ -25,6 +25,8 @@ void TIM1_PWM_Init(u16 arr,u16 psc)
 	GPIO_InitTypeDef GPIO_InitStructure;
 	TIM_TimeBaseInitTypeDef  TIM_TimeBaseStructure;
 	TIM_OCInitTypeDef  TIM_OCInitStructure;
+    TIM_TimeBaseStructInit(&TIM_TimeBaseStructure);
+    TIM_OCStructInit(&TIM_OCInitStructure);
 	
 	RCC_APB2PeriphClockCmd(RCC_APB2Periph_TIM1,ENABLE);  	  //TIM8时钟使能    
 	RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOE, ENABLE); 	//使能PORTC时钟	
@@ -49,7 +51,7 @@ void TIM1_PWM_Init(u16 arr,u16 psc)
 	TIM_TimeBaseStructure.TIM_Prescaler =psc; 
 	//Set the clock split :TDTS = Tck_tim
 	//设置时钟分割:TDTS = Tck_tim
-	TIM_TimeBaseStructure.TIM_ClockDivision = 1; 
+	TIM_TimeBaseStructure.TIM_ClockDivision = TIM_CKD_DIV1;
 	//Up counting mode 
 	//向上计数模式  
 	TIM_TimeBaseStructure.TIM_CounterMode = TIM_CounterMode_Up;  
@@ -100,6 +102,8 @@ void TIM9_PWM_Init(u16 arr,u16 psc)
 TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 GPIO_InitTypeDef GPIO_InitStructure;
 TIM_OCInitTypeDef TIM_OCInitStructure;
+TIM_TimeBaseStructInit(&TIM_TimeBaseInitStructure);
+TIM_OCStructInit(&TIM_OCInitStructure);
 
 RCC_APB2PeriphClockCmd(RCC_APB2Periph_TIM9,ENABLE);/*使能定时器11时钟*/
 RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOE,ENABLE);/*使能GPIOF时钟*/
@@ -141,6 +145,8 @@ void TIM10_PWM_Init(u16 arr,u16 psc)
 TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 GPIO_InitTypeDef GPIO_InitStructure;
 TIM_OCInitTypeDef TIM_OCInitStructure;
+TIM_TimeBaseStructInit(&TIM_TimeBaseInitStructure);
+TIM_OCStructInit(&TIM_OCInitStructure);
 
 RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB,ENABLE);/*使能GPIOF时钟*/
 RCC_APB2PeriphClockCmd(RCC_APB2Periph_TIM10,ENABLE);/*使能定时器11时钟*/
@@ -181,6 +187,8 @@ void TIM11_PWM_Init(u16 arr,u16 psc)
 TIM_TimeBaseInitTypeDef TIM_TimeBaseInitStructure;
 GPIO_InitTypeDef GPIO_InitStructure;
 TIM_OCInitTypeDef TIM_OCInitStructure;
+TIM_TimeBaseStructInit(&TIM_TimeBaseInitStructure);
+TIM_OCStructInit(&TIM_OCInitStructure);
 
 RCC_AHB1PeriphClockCmd(RCC_AHB1Periph_GPIOB,ENABLE);/*使能GPIOF时钟*/
 RCC_APB2PeriphClockCmd(RCC_APB2Periph_TIM11,ENABLE);/*使能定时器11时钟*/

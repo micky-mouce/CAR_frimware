@@ -1,0 +1,410 @@
+[
+  {
+    "kp": 700,
+    "ki": 700,
+    "metrics": {
+      "A": {
+        "mae": 12.972,
+        "rms": 19.458,
+        "peak_overshoot": 50,
+        "peak_abs_error": 50,
+        "score": 17.972
+      },
+      "B": {
+        "mae": 19.943,
+        "rms": 27.518,
+        "peak_overshoot": 66,
+        "peak_abs_error": 66,
+        "score": 26.543
+      },
+      "C": {
+        "mae": 18.378,
+        "rms": 25.493,
+        "peak_overshoot": 60,
+        "peak_abs_error": 60,
+        "score": 24.378
+      },
+      "D": {
+        "mae": 14.878,
+        "rms": 21.407,
+        "peak_overshoot": 50,
+        "peak_abs_error": 50,
+        "score": 19.878
+      }
+    }
+  },
+  {
+    "kp": 700,
+    "ki": 300,
+    "metrics": {
+      "A": {
+        "mae": 15.171,
+        "rms": 21.219,
+        "peak_overshoot": 58,
+        "peak_abs_error": 58,
+        "score": 20.971
+      },
+      "B": {
+        "mae": 27.441,
+        "rms": 33.136,
+        "peak_overshoot": 74,
+        "peak_abs_error": 74,
+        "score": 34.841
+      },
+      "C": {
+        "mae": 20.702,
+        "rms": 26.603,
+        "peak_overshoot": 69,
+        "peak_abs_error": 69,
+        "score": 27.602
+      },
+      "D": {
+        "mae": 15.69,
+        "rms": 21.761,
+        "peak_overshoot": 58,
+        "peak_abs_error": 58,
+        "score": 21.49
+      }
+    }
+  },
+  {
+    "kp": 1200,
+    "ki": 400,
+    "metrics": {
+      "A": {
+        "mae": 14.397,
+        "rms": 19.942,
+        "peak_overshoot": 51,
+        "peak_abs_error": 51,
+        "score": 19.497
+      },
+      "B": {
+        "mae": 18.409,
+        "rms": 25.143,
+        "peak_overshoot": 68,
+        "peak_abs_error": 68,
+        "score": 25.209
+      },
+      "C": {
+        "mae": 20.773,
+        "rms": 26.4,
+        "peak_overshoot": 60,
+        "peak_abs_error": 60,
+        "score": 26.773
+      },
+      "D": {
+        "mae": 14.372,
+        "rms": 20.097,
+        "peak_overshoot": 53,
+        "peak_abs_error": 53,
+        "score": 19.672
+      }
+    }
+  },
+  {
+    "kp": 1800,
+    "ki": 500,
+    "metrics": {
+      "A": {
+        "mae": 13.11,
+        "rms": 18.536,
+        "peak_overshoot": 49,
+        "peak_abs_error": 49,
+        "score": 18.01
+      },
+      "B": {
+        "mae": 16.581,
+        "rms": 23.445,
+        "peak_overshoot": 64,
+        "peak_abs_error": 64,
+        "score": 22.981
+      },
+      "C": {
+        "mae": 17.813,
+        "rms": 23.662,
+        "peak_overshoot": 56,
+        "peak_abs_error": 56,
+        "score": 23.413
+      },
+      "D": {
+        "mae": 13.289,
+        "rms": 18.829,
+        "peak_overshoot": 50,
+        "peak_abs_error": 50,
+        "score": 18.289
+      }
+    }
+  },
+  {
+    "kp": 2500,
+    "ki": 700,
+    "metrics": {
+      "A": {
+        "mae": 11.837,
+        "rms": 17.208,
+        "peak_overshoot": 45,
+        "peak_abs_error": 45,
+        "score": 16.337
+      },
+      "B": {
+        "mae": 19.339,
+        "rms": 26.274,
+        "peak_overshoot": 59,
+        "peak_abs_error": 59,
+        "score": 25.239
+      },
+      "C": {
+        "mae": 13.645,
+        "rms": 19.963,
+        "peak_overshoot": 53,
+        "peak_abs_error": 53,
+        "score": 18.945
+      },
+      "D": {
+        "mae": 11.808,
+        "rms": 17.388,
+        "peak_overshoot": 45,
+        "peak_abs_error": 45,
+        "score": 16.308
+      }
+    }
+  },
+  {
+    "kp": 1000,
+    "ki": 1000,
+    "metrics": {
+      "A": {
+        "mae": 10.858,
+        "rms": 17.07,
+        "peak_overshoot": 45,
+        "peak_abs_error": 45,
+        "score": 15.358
+      },
+      "B": {
+        "mae": 14.423,
+        "rms": 22.08,
+        "peak_overshoot": 56,
+        "peak_abs_error": 56,
+        "score": 20.023
+      },
+      "C": {
+        "mae": 12.715,
+        "rms": 19.857,
+        "peak_overshoot": 50,
+        "peak_abs_error": 50,
+        "score": 17.715
+      },
+      "D": {
+        "mae": 10.841,
+        "rms": 17.28,
+        "peak_overshoot": 45,
+        "peak_abs_error": 45,
+        "score": 15.341
+      }
+    }
+  },
+  {
+    "kp": 3000,
+    "ki": 1000,
+    "metrics": {
+      "A": {
+        "mae": 10.604,
+        "rms": 16.255,
+        "peak_overshoot": 42,
+        "peak_abs_error": 43,
+        "score": 14.804
+      },
+      "B": {
+        "mae": 15.988,
+        "rms": 23.36,
+        "peak_overshoot": 55,
+        "peak_abs_error": 55,
+        "score": 21.488
+      },
+      "C": {
+        "mae": 12.596,
+        "rms": 19.241,
+        "peak_overshoot": 48,
+        "peak_abs_error": 48,
+        "score": 17.396
+      },
+      "D": {
+        "mae": 10.282,
+        "rms": 15.98,
+        "peak_overshoot": 44,
+        "peak_abs_error": 44,
+        "score": 14.682
+      }
+    }
+  },
+  {
+    "kp": 5000,
+    "ki": 700,
+    "metrics": {
+      "A": {
+        "mae": 10.612,
+        "rms": 15.305,
+        "peak_overshoot": 41,
+        "peak_abs_error": 41,
+        "score": 14.712
+      },
+      "B": {
+        "mae": 13.722,
+        "rms": 19.696,
+        "peak_overshoot": 53,
+        "peak_abs_error": 53,
+        "score": 19.022
+      },
+      "C": {
+        "mae": 12.829,
+        "rms": 18.242,
+        "peak_overshoot": 48,
+        "peak_abs_error": 48,
+        "score": 17.629
+      },
+      "D": {
+        "mae": 10.461,
+        "rms": 15.242,
+        "peak_overshoot": 41,
+        "peak_abs_error": 41,
+        "score": 14.561
+      }
+    }
+  },
+  {
+    "kp": 8000,
+    "ki": 700,
+    "metrics": {
+      "A": {
+        "mae": 9.533,
+        "rms": 13.62,
+        "peak_overshoot": 38,
+        "peak_abs_error": 38,
+        "score": 13.333
+      },
+      "B": {
+        "mae": 12.024,
+        "rms": 17.094,
+        "peak_overshoot": 47,
+        "peak_abs_error": 47,
+        "score": 16.724
+      },
+      "C": {
+        "mae": 11.122,
+        "rms": 15.813,
+        "peak_overshoot": 44,
+        "peak_abs_error": 44,
+        "score": 15.522
+      },
+      "D": {
+        "mae": 9.435,
+        "rms": 13.43,
+        "peak_overshoot": 37,
+        "peak_abs_error": 37,
+        "score": 13.135
+      }
+    }
+  },
+  {
+    "kp": 10000,
+    "ki": 800,
+    "metrics": {
+      "A": {
+        "mae": 8.593,
+        "rms": 12.283,
+        "peak_overshoot": 33,
+        "peak_abs_error": 33,
+        "score": 11.893
+      },
+      "B": {
+        "mae": 12.984,
+        "rms": 17.743,
+        "peak_overshoot": 43,
+        "peak_abs_error": 50,
+        "score": 17.284
+      },
+      "C": {
+        "mae": 10.037,
+        "rms": 14.368,
+        "peak_overshoot": 40,
+        "peak_abs_error": 40,
+        "score": 14.037
+      },
+      "D": {
+        "mae": 8.545,
+        "rms": 12.327,
+        "peak_overshoot": 35,
+        "peak_abs_error": 35,
+        "score": 12.045
+      }
+    }
+  },
+  {
+    "kp": 5000,
+    "ki": 1500,
+    "metrics": {
+      "A": {
+        "mae": 7.984,
+        "rms": 13.14,
+        "peak_overshoot": 36,
+        "peak_abs_error": 36,
+        "score": 11.584
+      },
+      "B": {
+        "mae": 10.419,
+        "rms": 17.021,
+        "peak_overshoot": 46,
+        "peak_abs_error": 46,
+        "score": 15.019
+      },
+      "C": {
+        "mae": 9.394,
+        "rms": 15.396,
+        "peak_overshoot": 42,
+        "peak_abs_error": 42,
+        "score": 13.594
+      },
+      "D": {
+        "mae": 8.102,
+        "rms": 13.3,
+        "peak_overshoot": 36,
+        "peak_abs_error": 36,
+        "score": 11.702
+      }
+    }
+  },
+  {
+    "kp": 10000,
+    "ki": 1500,
+    "metrics": {
+      "A": {
+        "mae": 6.882,
+        "rms": 10.694,
+        "peak_overshoot": 31,
+        "peak_abs_error": 31,
+        "score": 9.982
+      },
+      "B": {
+        "mae": 9.028,
+        "rms": 14.277,
+        "peak_overshoot": 41,
+        "peak_abs_error": 41,
+        "score": 13.128
+      },
+      "C": {
+        "mae": 8.004,
+        "rms": 12.636,
+        "peak_overshoot": 37,
+        "peak_abs_error": 37,
+        "score": 11.704
+      },
+      "D": {
+        "mae": 7.008,
+        "rms": 11.023,
+        "peak_overshoot": 33,
+        "peak_abs_error": 33,
+        "score": 10.308
+      }
+    }
+  }
+]

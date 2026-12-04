@@ -24,7 +24,7 @@ void show_task(void *pvParameters)
    {	
 		int i=0;
 		static int LowVoltage_1=0, LowVoltage_2=0;
-		vTaskDelayUntil(&lastWakeTime, F2T(RATE_10_HZ));//This task runs at 10Hz //此任务以10Hz的频率运行
+		vTaskDelayUntil(&lastWakeTime, F2T(RATE_50_HZ));//This task runs at 10Hz //此任务以10Hz的频率运行
 		
 		//开机时蜂鸣器短暂蜂鸣，开机提醒
 		//The buzzer will beep briefly when the machine is switched on
@@ -47,6 +47,18 @@ void show_task(void *pvParameters)
           (int)(MOTOR_A.Target*1000),(int)(MOTOR_B.Target*1000),(int)(MOTOR_C.Target*1000),(int)(MOTOR_D.Target*1000),
           (int)(MOTOR_A.Encoder*1000),(int)(MOTOR_B.Encoder*1000),(int)(MOTOR_C.Encoder*1000),(int)(MOTOR_D.Encoder*1000),
           (int)MOTOR_A.Motor_Pwm,(int)MOTOR_B.Motor_Pwm,(int)MOTOR_C.Motor_Pwm,(int)MOTOR_D.Motor_Pwm);
+        static unsigned hw_divider;
+        if(++hw_divider>=10){hw_divider=0;
+        any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu\r\n",
+          (unsigned long)bench_cycles,(unsigned long)bench_dt,(unsigned)(Voltage*1000),(unsigned)bench_active,
+          (unsigned long)PWMA1,(unsigned long)PWMA2,(unsigned long)PWMB1,(unsigned long)PWMB2,
+          (unsigned long)PWMC1,(unsigned long)PWMC2,(unsigned long)PWMD1,(unsigned long)PWMD2,
+          (unsigned long)TIM1->ARR,(unsigned long)TIM9->ARR,(unsigned long)TIM10->ARR,(unsigned long)TIM11->ARR);
+        any_printf(USART1,"R3PI,KPA=%u,KIA=%u,KPB=%u,KIB=%u,KPC=%u,KIC=%u,KPD=%u,KID=%u\r\n",
+          (unsigned)wheel_pi[0].kp,(unsigned)wheel_pi[0].ki,(unsigned)wheel_pi[1].kp,(unsigned)wheel_pi[1].ki,
+          (unsigned)wheel_pi[2].kp,(unsigned)wheel_pi[2].ki,(unsigned)wheel_pi[3].kp,(unsigned)wheel_pi[3].ki);
+
+        }
 		Voltage_All=0;
 		 
 		if(LowVoltage_1==1)LowVoltage_1++; //Make sure the buzzer only rings for 0.5 seconds //确保蜂鸣器只响0.5秒
@@ -55,8 +67,8 @@ void show_task(void *pvParameters)
 		else if(10<=Voltage && Voltage<10.5f && LowVoltage_1<2)LowVoltage_1++; //10.5V, first buzzer when low battery //10.5V，低电量时蜂鸣器第一次报警
 		else if(Voltage<10 && LowVoltage_2<2)LowVoltage_2++; //10V, when the car is not allowed to control, the buzzer will alarm the second time //10V，小车禁止控制时蜂鸣器第二次报警
 					
-		APP_Show();	 //Send data to the APP //向APP发送数据
-		oled_show(); //Tasks are displayed on the screen //显示屏显示任务
+		/* APP_Show(); */	 //Send data to the APP //向APP发送数据
+		if(hw_divider==0)oled_show(); //Tasks are displayed on the screen //显示屏显示任务
    }
 }  
 
@@ -436,7 +448,7 @@ void oled_show(void)
 	   else if(Mode==Lidar_Avoid_Mode)     OLED_ShowString(0,50,"AVO");
 	   else if(Mode==Lidar_Follow_Mode) OLED_ShowString(0,50,"Fol");
 	   else if(Mode==Lidar_Along_Mode) OLED_ShowString(0,50,"Alo");
-	   else if(Mode==PS2_Control_Mode) OLED_ShowString(0,50,"PS2");
+	   else if(Mode==PS2_Control_Mode) OLED_ShowString(0,50,"SER");
 		 else if(Mode==APP_Control_Mode)OLED_ShowString(0,50,"APP");
 	
 			

@@ -1,0 +1,148 @@
+diff --git a/official_c30d/BALANCE/balance.c b/official_c30d/BALANCE/balance.c
+index a675a2b..ee84bc0 100644
+--- a/official_c30d/BALANCE/balance.c
++++ b/official_c30d/BALANCE/balance.c
+@@ -232,16 +232,9 @@ void Balance_task(void *pvParameters)
+ 				
+ 		if(Mode != ELE_Line_Patrol_Mode)
+ 			Buzzer_Alarm(0);
+-		if(Mode == APP_Control_Mode)          Get_RC();             //Handle the APP remote commands //处理APP遥控命令
+-		else if(Mode == PS2_Control_Mode)     PS2_Control();        //Handle PS2 controller commands //处理PS2手柄控制命令
+-		else if(Mode == Lidar_Avoid_Mode)     Lidar_Avoid();        //Avoid Mode //避障模式
+-		else if(Mode == Lidar_Follow_Mode)    Lidar_Follow();       //Follow Mode //跟随模式
+-		else if(Mode == Lidar_Along_Mode)     Lidar_along_wall();   //Along Mode //走直线模式
+-		else if(Mode == CCD_Line_Patrol_Mode) Get_RC_CCD();	
+-		else													
+-		{
+-			Get_RC_ELE();											
+-		}					
++        { static u32 last=0; u32 now=getSysTickCnt();bench_dt=now-last;last=now;bench_cycles++; }
++        bench_poll(getSysTickCnt());
++        Drive_Motor(Move_X,Move_Y,Move_Z);
+ 		//If there is no abnormity in the battery voltage, and the enable switch is in the ON position,
+ 		//and the software failure flag is 0
+ 		//如果电池电压不存在异常，而且使能开关在ON档位，而且软件失能标志位为0
+@@ -349,7 +342,7 @@ Output  : Whether control is allowed, 1: not allowed, 0 allowed
+ u8 Turn_Off( int voltage)
+ {
+ 	    u8 temp;
+-			if(voltage<10||EN==0||Flag_Stop==1||PS2_ON_Flag==0)
++			if(voltage<10||EN==0||Flag_Stop==1||(!PS2_ON_Flag&&!bench_active))
+ 			{	                                                
+ 				temp=1;      
+ 				PWMA1=0;PWMA2=0;
+@@ -402,7 +395,7 @@ pwm+=Kp[e（k）-e(k-1)]+Ki*e(k)
+ int Incremental_PI_A (float Encoder,float Target)
+ { 	
+ 	 static float Bias,Pwm,Last_bias;
+-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
++	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+ 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
+ 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias; 
+ 	 if(Pwm>16800)Pwm=16800;
+@@ -413,7 +406,7 @@ int Incremental_PI_A (float Encoder,float Target)
+ int Incremental_PI_B (float Encoder,float Target)
+ {  
+ 	 static float Bias,Pwm,Last_bias;
+-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
++	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+ 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
+ 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias;  
+ 	 if(Pwm>16800)Pwm=16800;
+@@ -424,7 +417,7 @@ int Incremental_PI_B (float Encoder,float Target)
+ int Incremental_PI_C (float Encoder,float Target)
+ {  
+ 	 static float Bias,Pwm,Last_bias;
+-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
++	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+ 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
+ 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias; 
+ 	 if(Pwm>16800)Pwm=16800;
+@@ -435,7 +428,7 @@ int Incremental_PI_C (float Encoder,float Target)
+ int Incremental_PI_D (float Encoder,float Target)
+ {  
+ 	 static float Bias,Pwm,Last_bias;
+-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
++	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+ 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
+ 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias;  
+ 	 if(Pwm>16800)Pwm=16800;
+diff --git a/official_c30d/BALANCE/show.c b/official_c30d/BALANCE/show.c
+index 9671384..fe2dd7c 100644
+--- a/official_c30d/BALANCE/show.c
++++ b/official_c30d/BALANCE/show.c
+@@ -47,6 +47,11 @@ void show_task(void *pvParameters)
+           (int)(MOTOR_A.Target*1000),(int)(MOTOR_B.Target*1000),(int)(MOTOR_C.Target*1000),(int)(MOTOR_D.Target*1000),
+           (int)(MOTOR_A.Encoder*1000),(int)(MOTOR_B.Encoder*1000),(int)(MOTOR_C.Encoder*1000),(int)(MOTOR_D.Encoder*1000),
+           (int)MOTOR_A.Motor_Pwm,(int)MOTOR_B.Motor_Pwm,(int)MOTOR_C.Motor_Pwm,(int)MOTOR_D.Motor_Pwm);
++        any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu\r\n",
++          (unsigned long)bench_cycles,(unsigned long)bench_dt,(unsigned)(Voltage*1000),(unsigned)bench_active,
++          (unsigned long)PWMA1,(unsigned long)PWMA2,(unsigned long)PWMB1,(unsigned long)PWMB2,
++          (unsigned long)PWMC1,(unsigned long)PWMC2,(unsigned long)PWMD1,(unsigned long)PWMD2,
++          (unsigned long)TIM1->ARR,(unsigned long)TIM9->ARR,(unsigned long)TIM10->ARR,(unsigned long)TIM11->ARR);
+ 		Voltage_All=0;
+ 		 
+ 		if(LowVoltage_1==1)LowVoltage_1++; //Make sure the buzzer only rings for 0.5 seconds //确保蜂鸣器只响0.5秒
+diff --git a/official_c30d/BALANCE/system.h b/official_c30d/BALANCE/system.h
+index 36fa168..c498e99 100644
+--- a/official_c30d/BALANCE/system.h
++++ b/official_c30d/BALANCE/system.h
+@@ -1,5 +1,6 @@
+ #ifndef __SYSTEM_H
+ #define __SYSTEM_H
++#include "bench.h"
+ 
+ // Refer to all header files you need
+ //引用所有需要用到的头文件
+diff --git a/official_c30d/HARDWARE/pstwo.c b/official_c30d/HARDWARE/pstwo.c
+index f56e5dd..fdedb47 100644
+--- a/official_c30d/HARDWARE/pstwo.c
++++ b/official_c30d/HARDWARE/pstwo.c
+@@ -75,5 +75,5 @@ void PS2_Read(void) {
+ }
+ void pstwo_task(void *unused) {
+     u32 wake=getSysTickCnt();(void)unused;
+-    while(1) {vTaskDelayUntil(&wake,F2T(RATE_50_HZ));PS2_Read();}
++    while(1) {vTaskDelayUntil(&wake,F2T(RATE_50_HZ)); /* disabled in dedicated bench firmware */}
+ }
+diff --git a/official_c30d/HARDWARE/usartx.c b/official_c30d/HARDWARE/usartx.c
+index de24356..6459e23 100644
+--- a/official_c30d/HARDWARE/usartx.c
++++ b/official_c30d/HARDWARE/usartx.c
+@@ -184,15 +184,9 @@ Output  : none
+ 入口参数：无
+ 返 回 值：无
+ **************************************************************************/
+-int USART1_IRQHandler(void)
+-{	
+-	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET) //Check if data is received //判断是否接收到数据
+-	{
+-//		u8 Usart_Receive;		
+-//		Usart_Receive = 
+-		USART_ReceiveData(USART1); //Read the data //读取数据	
+-	}
+-	return 0;	
++int USART1_IRQHandler(void) {
++ if(USART_GetITStatus(USART1,USART_IT_RXNE)!=RESET)bench_rx_byte((u8)USART_ReceiveData(USART1));
++ return 0;
+ }
+ /**************************************************************************
+ Function: Refresh the OLED screen
+diff --git a/official_c30d/Makefile b/official_c30d/Makefile
+index 454532b..8298447 100644
+--- a/official_c30d/Makefile
++++ b/official_c30d/Makefile
+@@ -5,8 +5,8 @@ NEWLIB := $(HOME)/.cache/c30d-tools/ubuntu24.04/usr
+ CPU := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
+ FLAGS := $(CPU) -std=gnu99 -Os -g -ffunction-sections -fdata-sections -fcommon -Wall -Wno-pointer-sign -Wno-unused-variable -Wno-unused-but-set-variable -Wno-misleading-indentation
+ DEFS := -DSTM32F40_41xxx -DUSE_STDPERIPH_DRIVER -DHSE_VALUE=8000000 -D__FPU_PRESENT=1 -DARM_MATH_CM4
+-INC := -ICORE -ISYSTEM/delay -ISYSTEM/sys -ISYSTEM/usart -IUSER -IHARDWARE -IHARDWARE/ICM20948 -IHARDWARE/MPU6050 -IBALANCE -IFWLIB/inc -IFreeRTOS/include -IFreeRTOS/portable/GCC/ARM_CM4F -isystem $(NEWLIB)/include/newlib
+-SOURCES := USER/main.c USER/stm32f4xx_it.c USER/system_stm32f4xx.c HARDWARE/adc.c HARDWARE/encoder.c HARDWARE/key.c HARDWARE/LED.C HARDWARE/motor.c HARDWARE/oled.c HARDWARE/pstwo.c HARDWARE/timer.c HARDWARE/usartx.c HARDWARE/ICM20948/ICM20948.c HARDWARE/MPU6050/MPU6050.c HARDWARE/I2C.c SYSTEM/delay/delay.c SYSTEM/sys/sys.c SYSTEM/usart/usart.c FWLIB/src/misc.c FWLIB/src/stm32f4xx_gpio.c FWLIB/src/stm32f4xx_rcc.c FWLIB/src/stm32f4xx_syscfg.c FWLIB/src/stm32f4xx_usart.c FWLIB/src/stm32f4xx_adc.c FWLIB/src/stm32f4xx_can.c FWLIB/src/stm32f4xx_tim.c FWLIB/src/stm32f4xx_pwr.c FreeRTOS/croutine.c FreeRTOS/event_groups.c FreeRTOS/list.c FreeRTOS/queue.c FreeRTOS/tasks.c FreeRTOS/timers.c FreeRTOS/portable/GCC/ARM_CM4F/port.c FreeRTOS/portable/MemMang/heap_4.c BALANCE/system.c BALANCE/balance.c BALANCE/robot_select_init.c BALANCE/show.c GCC/syscalls.c
++INC := -ICORE -ISYSTEM/delay -ISYSTEM/sys -ISYSTEM/usart -IUSER -IHARDWARE -IHARDWARE/ICM20948 -IHARDWARE/MPU6050 -IGCC -IBALANCE -IFWLIB/inc -IFreeRTOS/include -IFreeRTOS/portable/GCC/ARM_CM4F -isystem $(NEWLIB)/include/newlib
++SOURCES := USER/main.c USER/stm32f4xx_it.c USER/system_stm32f4xx.c HARDWARE/adc.c HARDWARE/encoder.c HARDWARE/key.c HARDWARE/LED.C HARDWARE/motor.c HARDWARE/oled.c HARDWARE/pstwo.c HARDWARE/timer.c HARDWARE/usartx.c HARDWARE/ICM20948/ICM20948.c HARDWARE/MPU6050/MPU6050.c HARDWARE/I2C.c SYSTEM/delay/delay.c SYSTEM/sys/sys.c SYSTEM/usart/usart.c FWLIB/src/misc.c FWLIB/src/stm32f4xx_gpio.c FWLIB/src/stm32f4xx_rcc.c FWLIB/src/stm32f4xx_syscfg.c FWLIB/src/stm32f4xx_usart.c FWLIB/src/stm32f4xx_adc.c FWLIB/src/stm32f4xx_can.c FWLIB/src/stm32f4xx_tim.c FWLIB/src/stm32f4xx_pwr.c FreeRTOS/croutine.c FreeRTOS/event_groups.c FreeRTOS/list.c FreeRTOS/queue.c FreeRTOS/tasks.c FreeRTOS/timers.c FreeRTOS/portable/GCC/ARM_CM4F/port.c FreeRTOS/portable/MemMang/heap_4.c BALANCE/system.c BALANCE/balance.c BALANCE/robot_select_init.c BALANCE/show.c GCC/syscalls.c GCC/bench.c
+ OBJECTS := $(addprefix build/,$(addsuffix .o,$(SOURCES))) build/GCC/startup.o
+ all: build/C30D_R3_official.bin
+ build/%.c.o: %.c
+diff --git a/official_c30d/build/C30D_R3_official.bin b/official_c30d/build/C30D_R3_official.bin
+index f1e3397..ffb4020 100755
+Binary files a/official_c30d/build/C30D_R3_official.bin and b/official_c30d/build/C30D_R3_official.bin differ

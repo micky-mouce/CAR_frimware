@@ -232,16 +232,9 @@ void Balance_task(void *pvParameters)
 				
 		if(Mode != ELE_Line_Patrol_Mode)
 			Buzzer_Alarm(0);
-		if(Mode == APP_Control_Mode)          Get_RC();             //Handle the APP remote commands //处理APP遥控命令
-		else if(Mode == PS2_Control_Mode)     PS2_Control();        //Handle PS2 controller commands //处理PS2手柄控制命令
-		else if(Mode == Lidar_Avoid_Mode)     Lidar_Avoid();        //Avoid Mode //避障模式
-		else if(Mode == Lidar_Follow_Mode)    Lidar_Follow();       //Follow Mode //跟随模式
-		else if(Mode == Lidar_Along_Mode)     Lidar_along_wall();   //Along Mode //走直线模式
-		else if(Mode == CCD_Line_Patrol_Mode) Get_RC_CCD();	
-		else													
-		{
-			Get_RC_ELE();											
-		}					
+        { static u32 last=0; u32 now=getSysTickCnt();bench_dt=now-last;last=now;bench_cycles++; }
+        bench_poll(getSysTickCnt());
+        /* bench_poll assigns per-wheel targets */
 		//If there is no abnormity in the battery voltage, and the enable switch is in the ON position,
 		//and the software failure flag is 0
 		//如果电池电压不存在异常，而且使能开关在ON档位，而且软件失能标志位为0
@@ -250,10 +243,13 @@ void Balance_task(void *pvParameters)
 			 //Speed closed-loop control to calculate the PWM value of each motor, 
 			 //PWM represents the actual wheel speed					 
 			 //速度闭环控制计算各电机PWM值，PWM代表车轮实际转速
-			 MOTOR_A.Motor_Pwm=Incremental_PI_A(MOTOR_A.Encoder, MOTOR_A.Target);
-			 MOTOR_B.Motor_Pwm=Incremental_PI_B(MOTOR_B.Encoder, MOTOR_B.Target);
-			 MOTOR_C.Motor_Pwm=Incremental_PI_C(MOTOR_C.Encoder, MOTOR_C.Target);
-			 MOTOR_D.Motor_Pwm=Incremental_PI_D(MOTOR_D.Encoder, MOTOR_D.Target);
+             if(bench_mode==2)bench_apply_pwm();
+             else {
+                 MOTOR_A.Motor_Pwm=wheel_pi_update(0,MOTOR_A.Encoder,MOTOR_A.Target,1);
+                 MOTOR_B.Motor_Pwm=wheel_pi_update(1,MOTOR_B.Encoder,MOTOR_B.Target,1);
+                 MOTOR_C.Motor_Pwm=wheel_pi_update(2,MOTOR_C.Encoder,MOTOR_C.Target,1);
+                 MOTOR_D.Motor_Pwm=wheel_pi_update(3,MOTOR_D.Encoder,MOTOR_D.Target,1);
+             }
 			 Limit_Pwm(16500) ;
 			 //Set different PWM control polarity according to different car models
 			 //根据不同小车型号设置不同的PWM控制极性
@@ -349,7 +345,7 @@ Output  : Whether control is allowed, 1: not allowed, 0 allowed
 u8 Turn_Off( int voltage)
 {
 	    u8 temp;
-			if(voltage<10||EN==0||Flag_Stop==1||PS2_ON_Flag==0)
+			if(voltage<10||EN==0||Flag_Stop==1||(!PS2_ON_Flag&&!bench_active))
 			{	                                                
 				temp=1;      
 				PWMA1=0;PWMA2=0;
@@ -402,7 +398,7 @@ pwm+=Kp[e（k）-e(k-1)]+Ki*e(k)
 int Incremental_PI_A (float Encoder,float Target)
 { 	
 	 static float Bias,Pwm,Last_bias;
-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias; 
 	 if(Pwm>16800)Pwm=16800;
@@ -413,7 +409,7 @@ int Incremental_PI_A (float Encoder,float Target)
 int Incremental_PI_B (float Encoder,float Target)
 {  
 	 static float Bias,Pwm,Last_bias;
-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias;  
 	 if(Pwm>16800)Pwm=16800;
@@ -424,7 +420,7 @@ int Incremental_PI_B (float Encoder,float Target)
 int Incremental_PI_C (float Encoder,float Target)
 {  
 	 static float Bias,Pwm,Last_bias;
-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias; 
 	 if(Pwm>16800)Pwm=16800;
@@ -435,7 +431,7 @@ int Incremental_PI_C (float Encoder,float Target)
 int Incremental_PI_D (float Encoder,float Target)
 {  
 	 static float Bias,Pwm,Last_bias;
-	 if(!PS2_ON_Flag || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
+	 if((!PS2_ON_Flag && !bench_active) || !EN || Flag_Stop || (Move_X==0 && Move_Y==0 && Move_Z==0)) { Bias=Pwm=Last_bias=0; return 0; }
 	 Bias=Target-Encoder; //Calculate the deviation //计算偏差
 	 Pwm+=Velocity_KP*(Bias-Last_bias)+Velocity_KI*Bias;  
 	 if(Pwm>16800)Pwm=16800;

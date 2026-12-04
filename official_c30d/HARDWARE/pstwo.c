@@ -75,5 +75,5 @@ void PS2_Read(void) {
 }
 void pstwo_task(void *unused) {
     u32 wake=getSysTickCnt();(void)unused;
-    while(1) {vTaskDelayUntil(&wake,F2T(RATE_50_HZ));PS2_Read();}
+    while(1) {vTaskDelayUntil(&wake,F2T(RATE_50_HZ)); /* disabled in dedicated bench firmware */}
 }

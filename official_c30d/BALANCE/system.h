@@ -1,5 +1,6 @@
 #ifndef __SYSTEM_H
 #define __SYSTEM_H
+#include "bench.h"
 
 // Refer to all header files you need
 //引用所有需要用到的头文件

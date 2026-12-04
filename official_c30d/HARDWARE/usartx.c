@@ -184,15 +184,9 @@ Output  : none
 入口参数：无
 返 回 值：无
 **************************************************************************/
-int USART1_IRQHandler(void)
-{	
-	if(USART_GetITStatus(USART1, USART_IT_RXNE) != RESET) //Check if data is received //判断是否接收到数据
-	{
-//		u8 Usart_Receive;		
-//		Usart_Receive = 
-		USART_ReceiveData(USART1); //Read the data //读取数据	
-	}
-	return 0;	
+int USART1_IRQHandler(void) {
+ if(USART_GetITStatus(USART1,USART_IT_RXNE)!=RESET)bench_rx_byte((u8)USART_ReceiveData(USART1));
+ return 0;
 }
 /**************************************************************************
 Function: Refresh the OLED screen

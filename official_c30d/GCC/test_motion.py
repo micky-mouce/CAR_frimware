@@ -24,6 +24,7 @@ typedef struct {float Target,Encoder,Motor_Pwm;} Motor;
 Motor MOTOR_A,MOTOR_B,MOTOR_C,MOTOR_D;
 struct {float A,B,C,D;} OriginalEncoder;
 struct {float VX,VY,VZ;} smooth_control;
+int bench_active=0;
 int Car_Mode=Mec_Car,Mode=PS2_Control_Mode,PS2_ON_Flag=1,RC_Lidar_Avoid_FLAG=0,Lidar_Success_Receive_flag=0,EN=1,Flag_Stop=0,Servo=0;
 float Move_X=1,Move_Y=0,Move_Z=0,Velocity_KP=700,Velocity_KI=700;
 float PS2_LX=128,PS2_LY=128,PS2_RX=128,PS2_KEY=0,RC_Velocity=500;

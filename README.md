@@ -1,3 +1,13 @@
+# 当前：R3 麦轮串口架空标定版（2026-12-04）
+
+已按四轮实测固化独立 PI、正反转前馈和起步/维持转动补偿。当前保留串口测试模式，手柄不控制运动；速度命令上限 0.5 m/s，每圈 60000 计数。30～500 mm/s 正反转稳态平均误差小于 1 mm/s，10～20 mm/s 仍有爬行，不属于稳定运行范围。四轮已停稳。
+
+详细参数、控制命令、验证和恢复说明见 [official_c30d/README.md](official_c30d/README.md)，实机记录见 [标定报告](diagnostics/20261204-tuning/report.json)。
+
+从工作区根目录可运行 `python3 CAR/Tools/bench_control.py` 只读状态，或显式加 `--speed 100 --seconds 3` 进行 0.1 m/s、3 秒限时测试。
+
+以下均为先前固件的历史配置。
+
 ## 当前固件：官方 C30D 的 R3 GPIO PS2 适配版（2026-12-03）
 
 按用户要求迁移到官方 FreeRTOS + 100 Hz 四轮 PI：60000 计数/圈、默认及目标轮速上限 0.5 m/s，PS2 使用 PC0/PC1/PC2/PC3。源码、构建和操作说明见 [official_c30d/README.md](official_c30d/README.md)。上电等待 10 秒，摇杆回中后打开 Motor 并按 START 解锁；SELECT 停车。当前官方版不用旧键盘串口协议，旧键盘服务已停止。迁移前恢复点为 Git `3685a0b`。

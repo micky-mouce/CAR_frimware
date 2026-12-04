@@ -1,35 +1,119 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "timezone": "Asia/Shanghai",
-  "rollback_commit": "3685a0b",
-  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261203-222420-707817",
-  "backup_sha256": "347ad2efd669db2493e5cdace9ab2395c877935046e9e430b3094c3ccc7e01fa",
-  "firmware_sha256": "1b8edc5fb0e1a21d6028711e2e7f16267788255b092c42a5316c40f539c935fd",
-  "firmware_bytes": 77188,
+  "base_firmware_commit": "b9b32de",
+  "mode": "serial suspended-wheel calibration; PS2 motion disabled",
+  "firmware_sha256": "2bfbacd5ce7bce9370a2160683fa2640e1ec407863286337beca92a4200eb4a9",
+  "firmware_bytes": 62356,
+  "backup_directory": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/serial-backups/official-20261204-203210-835154",
+  "backup_sha256": "dff03ee106cd99e1122a80c10d7a44c7c5442be0e1fc3c54ecc2f0f522e7d6ca",
   "sectors_written": [
     0,
     1,
     2,
-    3,
-    4
+    3
   ],
   "flash_readback_verified": true,
   "untouched_sectors_verified": true,
-  "runtime_stopped_state_samples": 20,
   "encoder_counts_per_wheel_rev": 60000,
-  "default_speed_mm_s": 500,
-  "ps2_pins": {
-    "CLK": "PC0",
-    "CS": "PC1",
-    "CMD": "PC2",
-    "DAT": "PC3"
-  },
-  "physical_motion_tested": false,
-  "previous_firmware_commit": "ebd1486",
-  "direction_reference_commit": "3685a0b",
-  "rear_pwm_mapping_corrected": true,
-  "driver_direction_regression_passed": true,
   "max_wheel_target_speed_mm_s": 500,
-  "ps2_speed_setting_ceiling_mm_s": 500,
-  "proportional_wheel_speed_limit": true
+  "stable_continuous_speed_range_mm_s": [
+    30,
+    500
+  ],
+  "max_abs_steady_mean_error_mm_s": 0.5949999999999989,
+  "physical_suspended_wheel_tests_passed": true,
+  "ground_load_tested": false,
+  "final_zero_hardware_pwm_verified": true,
+  "parameters": {
+    "gains": [
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        10000,
+        1500
+      ]
+    ],
+    "ff": [
+      [
+        313,
+        12850,
+        360,
+        12920,
+        1000,
+        1200
+      ],
+      [
+        497,
+        13115,
+        526,
+        12988,
+        1200,
+        1500
+      ],
+      [
+        407,
+        12837,
+        548,
+        12823,
+        1050,
+        1400
+      ],
+      [
+        315,
+        12770,
+        344,
+        12743,
+        950,
+        1000
+      ]
+    ],
+    "low_gains": [
+      [
+        8000,
+        700
+      ],
+      [
+        10000,
+        1500
+      ],
+      [
+        5000,
+        500
+      ],
+      [
+        5000,
+        500
+      ]
+    ],
+    "run_floor_pwm": [
+      [
+        625,
+        625
+      ],
+      [
+        725,
+        775
+      ],
+      [
+        725,
+        775
+      ],
+      [
+        575,
+        575
+      ]
+    ],
+    "low_gain_threshold_m_s": 0.08
+  }
 }
