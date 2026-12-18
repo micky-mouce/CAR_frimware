@@ -1,3 +1,6 @@
+#ifdef R3_ROS_CONTROL
+#include "ros_ramp.h"
+#endif
 #include "balance.h"
 
 //int Time_count=0; //Time variable //计时变量 
@@ -217,7 +220,11 @@ void Balance_task(void *pvParameters)
 		Get_Velocity_Form_Encoder();   
 
 		if(++Lidar_flag_count==10) Lidar_Success_Receive_flag=0,Lidar_flag_count=0,RC_Lidar_Avoid_FLAG=RC_Avoid_OFF; //100ms清零雷达接收到数据标志位
+#ifdef R3_ROS_CONTROL
+        r3_user_button_poll(getSysTickCnt());
+#else
         (void)click_N_Double(50);
+#endif
         Mode=PS2_Control_Mode; /* dedicated GPIO PS2 hardware build */
 		if(last_mode != Mode)  //切换模式时屏幕清零
 		{
@@ -1083,7 +1090,15 @@ void Get_Velocity_Form_Encoder(void)
 		MOTOR_A.Encoder= Encoder_A_pr*CONTROL_FREQUENCY*Wheel_perimeter/Encoder_precision;  
 		MOTOR_B.Encoder= Encoder_B_pr*CONTROL_FREQUENCY*Wheel_perimeter/Encoder_precision;  
 		MOTOR_C.Encoder= Encoder_C_pr*CONTROL_FREQUENCY*Wheel_perimeter/Encoder_precision; 
-		MOTOR_D.Encoder= Encoder_D_pr*CONTROL_FREQUENCY*Wheel_perimeter/Encoder_precision; 
+		MOTOR_D.Encoder= Encoder_D_pr*CONTROL_FREQUENCY*Wheel_perimeter/Encoder_precision;
+#ifdef R3_ROS_CONTROL
+        /* Logical wheel polarity; modulo 2^32 accumulation is defined in C. */
+        r3_encoder_count[0]+=(uint32_t)(int32_t)Encoder_A_pr;
+        r3_encoder_count[1]+=(uint32_t)(int32_t)Encoder_B_pr;
+        r3_encoder_count[2]+=(uint32_t)(int32_t)Encoder_C_pr;
+        r3_encoder_count[3]+=(uint32_t)(int32_t)Encoder_D_pr;
+        r3_encoder_ms=getSysTickCnt();
+#endif
 }
 /**************************************************************************
 Function: Smoothing the three axis target velocity
@@ -1096,6 +1111,10 @@ Output  : none
 
 void Smooth_control(float vx,float vy,float vz)
 {
+#ifdef R3_ROS_CONTROL
+    r3_ros_ramp(&smooth_control.VX,&smooth_control.VY,&smooth_control.VZ,
+                vx,vy,vz,Axle_spacing+Wheel_spacing);
+#else
 	float step=0.01;
 	
 	if(PS2_ON_Flag)
@@ -1122,6 +1141,7 @@ void Smooth_control(float vx,float vy,float vz)
 	smooth_control.VX=target_limit_float(smooth_control.VX,-float_abs(vx),float_abs(vx));
 	smooth_control.VY=target_limit_float(smooth_control.VY,-float_abs(vy),float_abs(vy));
 	smooth_control.VZ=target_limit_float(smooth_control.VZ,-float_abs(vz),float_abs(vz));
+#endif
 }
 /**************************************************************************
 Function: Floating-point data calculates the absolute value

@@ -8,6 +8,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
 import hashlib
+import os
 import json
 import struct
 import sys
@@ -42,9 +43,14 @@ def snapshot(boot,folder):
             if len(block)!=32768:raise RuntimeError('Short backup read; not erasing')
             image.extend(block)
             if len(image)%(128*1024)==0:print(f'Backup {copy}/2: {len(image)//1024}/512 KiB',flush=True)
-        (folder/f'flash-read{copy}.bin').write_bytes(image)
+        backup=folder/f'flash-read{copy}.bin'
+        backup.write_bytes(image)
+        with backup.open('rb') as saved:os.fsync(saved.fileno())
         hashes.append(hashlib.sha256(image).hexdigest())
     if hashes[0]!=hashes[1]:raise RuntimeError('Backups disagree; not erasing')
+    directory_fd=os.open(folder,os.O_RDONLY|os.O_DIRECTORY)
+    try:os.fsync(directory_fd)
+    finally:os.close(directory_fd)
     return hashes[0]
 
 def program(boot,data,folder):

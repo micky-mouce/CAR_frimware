@@ -1,0 +1,226 @@
+{
+  "plan": {
+    "map_m": [
+      3,
+      2
+    ],
+    "spawn_center_map_m": [
+      0.2,
+      0.2
+    ],
+    "heading": "map +X/right",
+    "piece_area_map_m": [
+      1.2,
+      0.7,
+      1.8,
+      1.3
+    ],
+    "goal_center_map_m": [
+      0.8,
+      1.0
+    ],
+    "actions": [
+      [
+        "drive",
+        [
+          0.6,
+          0.0
+        ],
+        0.0,
+        1
+      ],
+      [
+        "turn",
+        1.5707963267948966
+      ],
+      [
+        "drive",
+        [
+          0.6,
+          0.8
+        ],
+        1.5707963267948966,
+        1
+      ],
+      [
+        "turn",
+        0.0
+      ],
+      [
+        "turn",
+        1.5707963267948966
+      ],
+      [
+        "drive",
+        [
+          0.6,
+          0.0
+        ],
+        1.5707963267948966,
+        -1
+      ],
+      [
+        "turn",
+        0.0
+      ],
+      [
+        "drive",
+        [
+          0.0,
+          0.0
+        ],
+        0.0,
+        -1
+      ]
+    ],
+    "max_translation_m_s": 0.1,
+    "max_turn_rad_s": 0.3,
+    "body_vy_always_zero": true,
+    "arrival_tolerance_encoder_m": 0.015,
+    "limits": "Wheel-only odometry; no slip/obstacle detection.",
+    "heading_source": "calibrated gyro",
+    "gyro_sign": 1
+  },
+  "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-route/20261208-204212-turn-drive.jsonl",
+  "completed": true,
+  "final_pose": {
+    "x": 0.009169659782054305,
+    "y": 0.0010635509672434298,
+    "yaw": 0.0,
+    "encoder_yaw": -0.22045751396881574,
+    "distance": 2.8553017523939177
+  },
+  "stages": [
+    {
+      "index": 1,
+      "action": "drive",
+      "target": [
+        0.6,
+        0.0
+      ],
+      "pose": {
+        "x": 0.5897314641714245,
+        "y": 0.00025526246949820943,
+        "yaw": 0.001,
+        "encoder_yaw": 0.003971114309312946,
+        "distance": 0.5902316608474106
+      },
+      "elapsed_s": 7.820134344000053
+    },
+    {
+      "index": 2,
+      "action": "turn",
+      "target": 1.5707963267948966,
+      "pose": {
+        "x": 0.5892873105831733,
+        "y": 0.0029141463641455317,
+        "yaw": 1.566,
+        "encoder_yaw": 1.5900286540123607,
+        "distance": 0.6152595223467604
+      },
+      "elapsed_s": 6.505848495000009
+    },
+    {
+      "index": 3,
+      "action": "drive",
+      "target": [
+        0.6,
+        0.8
+      ],
+      "pose": {
+        "x": 0.6001741982008827,
+        "y": 0.7925402206299104,
+        "yaw": 1.572,
+        "encoder_yaw": 1.5994876276796823,
+        "distance": 1.4054863996471818
+      },
+      "elapsed_s": 9.793348021999918
+    },
+    {
+      "index": 4,
+      "action": "turn",
+      "target": 0.0,
+      "pose": {
+        "x": 0.6019015200916981,
+        "y": 0.7919764624969633,
+        "yaw": -0.003,
+        "encoder_yaw": 0.018267125822839486,
+        "distance": 1.4224470111542704
+      },
+      "elapsed_s": 7.80584255399981
+    },
+    {
+      "index": 5,
+      "action": "turn",
+      "target": 1.5707963267948966,
+      "pose": {
+        "x": 0.6014995742490329,
+        "y": 0.7922090882523546,
+        "yaw": 1.5710000000000002,
+        "encoder_yaw": 1.5846235262024624,
+        "distance": 1.4453939982246915
+      },
+      "elapsed_s": 6.499855537000258
+    },
+    {
+      "index": 6,
+      "action": "drive",
+      "target": [
+        0.6,
+        0.0
+      ],
+      "pose": {
+        "x": 0.5993895726231037,
+        "y": 0.01010212248599278,
+        "yaw": 1.5670000000000002,
+        "encoder_yaw": 1.5514261136639147,
+        "distance": 2.227835332786044
+      },
+      "elapsed_s": 9.700081886000135
+    },
+    {
+      "index": 7,
+      "action": "turn",
+      "target": 0.0,
+      "pose": {
+        "x": 0.6024123065559973,
+        "y": 0.007577798425421665,
+        "yaw": 0.020999999999999998,
+        "encoder_yaw": -0.1708185851024039,
+        "distance": 2.2616505600245067
+      },
+      "elapsed_s": 6.994607154000278
+    },
+    {
+      "index": 8,
+      "action": "drive",
+      "target": [
+        0.0,
+        0.0
+      ],
+      "pose": {
+        "x": 0.009169659782054305,
+        "y": 0.0010635509672434298,
+        "yaw": 0.0,
+        "encoder_yaw": -0.22045751396881574,
+        "distance": 2.8553017523939177
+      },
+      "elapsed_s": 7.805092813999636
+    }
+  ],
+  "elapsed_s": 63.430710251000164,
+  "stop_verified": true,
+  "encoder_gyro_return_error_m": 0.009231132172087486,
+  "final_heading_error_deg": 0.0,
+  "max_lateral_target_inferred_from_wheels_mm_s": 0.0,
+  "final_target_pwm_zero": true,
+  "final_hardware_ccr_zero": true,
+  "sampled_control_intervals_ms": [
+    10
+  ],
+  "imu_read_error_count": 0,
+  "physical_arrival_confirmation": "基本可以",
+  "tests": "38 unit tests; full ROS/PTY 8-action route passed before execution",
+  "physical_route_qualitative_pass": true,
+  "physical_return_error_measured": false
+}

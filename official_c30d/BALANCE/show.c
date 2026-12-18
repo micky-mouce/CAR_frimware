@@ -47,6 +47,37 @@ void show_task(void *pvParameters)
           (int)(MOTOR_A.Target*1000),(int)(MOTOR_B.Target*1000),(int)(MOTOR_C.Target*1000),(int)(MOTOR_D.Target*1000),
           (int)(MOTOR_A.Encoder*1000),(int)(MOTOR_B.Encoder*1000),(int)(MOTOR_C.Encoder*1000),(int)(MOTOR_D.Encoder*1000),
           (int)MOTOR_A.Motor_Pwm,(int)MOTOR_B.Motor_Pwm,(int)MOTOR_C.Motor_Pwm,(int)MOTOR_D.Motor_Pwm);
+#ifdef R3_ROS_CONTROL
+        {
+          uint32_t sequence,pressed_ms,now;uint8_t down,accept;
+          taskENTER_CRITICAL();
+          sequence=r3_key_sequence;pressed_ms=r3_key_ms;
+          down=r3_key_down;accept=r3_key_accept;now=getSysTickCnt();
+          taskEXIT_CRITICAL();
+          any_printf(USART1,"R3KEY,MS=%lu,SEQ=%lu,DOWN=%u,ACCEPT=%u,AGE=%lu\r\n",
+            (unsigned long)now,(unsigned long)sequence,(unsigned)down,(unsigned)accept,
+            (unsigned long)(now-pressed_ms));
+        }
+        any_printf(USART1,"R3IMU,ID=%u,ADDR=%u,OK=%u,CAL=%u,MS=%lu,GX=%d,GY=%d,GZ=%d,BIAS=%d,WZ=%d,YAW=%d,N=%lu,BAD=%lu\r\n",
+          (unsigned)r3_imu_id,(unsigned)r3_imu_addr,(unsigned)(r3_imu_ok&&getSysTickCnt()-r3_imu_ms<80),
+          (unsigned)r3_imu_cal,(unsigned long)r3_imu_ms,(int)r3_imu_gx,(int)r3_imu_gy,(int)r3_imu_gz,
+          (int)r3_imu_bias,(int)(r3_imu_rate*1000),(int)(r3_imu_yaw*1000),
+          (unsigned long)r3_imu_samples,(unsigned long)r3_imu_bad);
+        {
+          uint32_t counts[4],sample_ms;
+          taskENTER_CRITICAL();
+          counts[0]=r3_encoder_count[0];counts[1]=r3_encoder_count[1];
+          counts[2]=r3_encoder_count[2];counts[3]=r3_encoder_count[3];sample_ms=r3_encoder_ms;
+          taskEXIT_CRITICAL();
+          any_printf(USART1,"R3ENC,MS=%lu,CA=%lu,CB=%lu,CC=%lu,CD=%lu,CPR=60000\r\n",
+            (unsigned long)sample_ms,(unsigned long)counts[0],(unsigned long)counts[1],
+            (unsigned long)counts[2],(unsigned long)counts[3]);
+        }
+        any_printf(USART1,"R3ROS,VER=1,MS=%lu,READY=%u,ACTIVE=%u,TIMEOUT=300\r\n",
+          (unsigned long)getSysTickCnt(),
+          (unsigned)(EN && Voltage>=10 && !Flag_Stop && SysVal.Time_count>=CONTROL_DELAY),
+          (unsigned)bench_active);
+#endif
         static unsigned hw_divider;
         if(++hw_divider>=2){hw_divider=0;
         any_printf(USART1,"R3HW,N=%lu,DT=%lu,V=%u,B=%u,A1=%lu,A2=%lu,B1=%lu,B2=%lu,C1=%lu,C2=%lu,D1=%lu,D2=%lu,R1=%lu,R9=%lu,R10=%lu,R11=%lu,SRC=%u\r\n",
@@ -461,6 +492,8 @@ void oled_show(void)
 	   else if(Mode==PS2_Control_Mode) {
 #ifdef R3_PS2_CONTROL
              OLED_ShowString(0,50,"PS2");
+#elif defined(R3_ROS_CONTROL)
+             OLED_ShowString(0,50,"ROS");
 #else
              OLED_ShowString(0,50,"SER");
 #endif

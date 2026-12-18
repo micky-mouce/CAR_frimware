@@ -54,7 +54,12 @@ void start_task(void *pvParameters)
 	xTaskCreate(Balance_task,  "Balance_task",  BALANCE_STK_SIZE,  NULL, BALANCE_TASK_PRIO,  NULL);	//Vehicle motion control task //小车运动控制任务
 	xTaskCreate(show_task,     "show_task",     SHOW_STK_SIZE,     NULL, SHOW_TASK_PRIO,     NULL); //The OLED display displays tasks //OLED显示屏显示任务
 	xTaskCreate(led_task,      "led_task",      LED_STK_SIZE,      NULL, LED_TASK_PRIO,      NULL);	//LED light flashing task //LED灯闪烁任务
+#ifdef R3_ROS_CONTROL
+    xTaskCreate(r3_imu_task,"imu_feedback",384,NULL,3,NULL);
+#endif
+#ifdef R3_PS2_CONTROL
 	xTaskCreate(pstwo_task,    "PSTWO_task",    PS2_STK_SIZE,      NULL, PS2_TASK_PRIO,      NULL);	//Read the PS2 controller task //读取PS2手柄任务
+#endif
 	xTaskCreate(adc_task,      "ADC_task",      ADC_STK_SIZE,      NULL, ADC_TASK_PRIO,     NULL);//ADC acquisition task 	//ADC采集任务
 
   vTaskDelete(StartTask_Handler); //Delete the start task //删除开始任务

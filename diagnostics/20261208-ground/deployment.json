@@ -1,0 +1,23 @@
+{
+  "flash_metadata": "../../serial-backups/official-20261208-200506-286205/metadata.json",
+  "firmware_sha256": "b032579cfd6c0459e97dd6ad99d16a3dcd949c968e7eb8ecf679367bc4781cb7",
+  "flash_verified": true,
+  "linear_acceleration_m_s2": 0.3,
+  "yaw_acceleration_rad_s2": 0.8,
+  "combined_wheel_delta_acceleration_limit_m_s2_before_speed_scaling": 0.4,
+  "pi_parameters_changed": false,
+  "static_check": {
+    "src": 2,
+    "encoder_counts_per_rev": 60000,
+    "control_period_ms": 10,
+    "motor_enabled": false,
+    "voltage_mv": 4243,
+    "targets_zero": true,
+    "pwm_zero": true
+  },
+  "ground_motion_test_performed": true,
+  "waiting_for": null,
+  "static_log": "20261208-200816-ros-x.jsonl",
+  "ground_summary": "ground-summary.json",
+  "user_observation": "整体平顺，无明显异常"
+}

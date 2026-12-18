@@ -1,6 +1,9 @@
 #include "system.h"
 #include "bench.h"
 volatile uint8_t bench_active;
+#ifdef R3_ROS_CONTROL
+volatile uint32_t r3_encoder_count[4],r3_encoder_ms;
+#endif
 uint32_t bench_cycles,bench_dt;
 unsigned bench_mode,bench_mask;
 int bench_value;
@@ -10,9 +13,10 @@ static uint32_t last_rx,session_start;
 static uint8_t locked;
 static float command_target[4];
 void bench_rx_byte(uint8_t c) {
- if(c=='\r')return;
- if(c=='\n') {if(index_rx>0&&!overflow){line[index_rx]=0;ready=1;}index_rx=overflow=0;return;}
  if(ready)return;
+ if(c=='\r')return;
+ if(c=='\n') {if(overflow){strcpy((char*)line,"!INVALID");ready=1;}else if(index_rx>0){line[index_rx]=0;ready=1;}index_rx=overflow=0;return;}
+ if(c==0)overflow=1;
  if(index_rx<sizeof(line)-1)line[index_rx++]=c;else overflow=1;
 }
 static void stop(void) {
@@ -39,6 +43,8 @@ void bench_poll(uint32_t now) {
  }
  bench_active=0;
 }
+#elif defined(R3_ROS_CONTROL)
+#include "ros_motion.inc"
 #else
 void bench_poll(uint32_t now) {
  char cmd[96];long v[8];int n;unsigned i;

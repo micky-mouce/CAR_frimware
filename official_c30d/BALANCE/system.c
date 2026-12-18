@@ -149,16 +149,22 @@ void systemInit(void)
     //Serial port 2 initialization, communication baud rate 9600,
     //used to communicate with Bluetooth APP terminal
     //串口2初始化，通信波特率9600，用于与蓝牙APP端通信
+#ifndef R3_ROS_CONTROL
     uart2_init(9600);
+#endif
 	
     //Serial port 5 initialization, communication baud rate 115200,
     //can be used to communicate with ROS terminal
     //串口5初始化，通信波特率115200，可用于与ROS端通信
+#ifndef R3_ROS_CONTROL
     uart5_init(460800);
+#endif
 	
     /* PS2 wiring is independent of the board IMU revision. */
     SysVal.HardWare_Ver = V1_1;
+#ifdef R3_PS2_CONTROL
     PS2_Init();
+#endif
     V1_1_LED_Init();
 
     //Initialize the hardware interface connected to the buzzer

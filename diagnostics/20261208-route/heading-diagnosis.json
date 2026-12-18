@@ -1,0 +1,27 @@
+{
+  "user_observation": "左移头向右偏，右移头向左偏",
+  "physical_route_verified": false,
+  "encoder_lateral_heading_range_deg": {
+    "left": [
+      -0.1653,
+      0.8264
+    ],
+    "right": [
+      -0.5887,
+      0.1969
+    ]
+  },
+  "conclusion": "Encoder-only heading did not capture observed body rotation; small encoder return error does not verify physical return.",
+  "candidate_causes_not_yet_distinguished": [
+    "roller/contact slip",
+    "effective wheel radius or load asymmetry",
+    "unmodelled chassis mechanics"
+  ],
+  "correction_under_validation": "retain cumulative wheel distance; use independently measured gyro yaw for heading hold",
+  "imu_static_probe_pending": false,
+  "gyro_sign_check_pending": false,
+  "corrected_lateral_physical_validation_pending": false,
+  "lateral_issue_status": "Deferred by user; still observed after short heading-controlled lateral test. Not resolved.",
+  "current_task_route": "rotation and forward/reverse only",
+  "current_route_result": "20261208-204212-turn-drive.json"
+}

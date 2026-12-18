@@ -1,0 +1,64 @@
+{
+  "axis": "x",
+  "speed": 0.1,
+  "seconds": 1.5,
+  "run": true,
+  "steady_samples": 8,
+  "wheels": {
+    "A": {
+      "target_mean_mm_s": 100,
+      "speed_mean_mm_s": 99.25,
+      "error_mean_mm_s": -0.75,
+      "error_rms_mm_s": 2.692582403567252,
+      "speed_stdev_mm_s": 2.5860201081971503,
+      "max_abs_pwm": 2288
+    },
+    "B": {
+      "target_mean_mm_s": 100,
+      "speed_mean_mm_s": 101.5,
+      "error_mean_mm_s": 1.5,
+      "error_rms_mm_s": 2.8284271247461903,
+      "speed_stdev_mm_s": 2.3979157616563596,
+      "max_abs_pwm": 3203
+    },
+    "C": {
+      "target_mean_mm_s": 100,
+      "speed_mean_mm_s": 99.5,
+      "error_mean_mm_s": -0.5,
+      "error_rms_mm_s": 3.4641016151377544,
+      "speed_stdev_mm_s": 3.427827300200522,
+      "max_abs_pwm": 2431
+    },
+    "D": {
+      "target_mean_mm_s": 100,
+      "speed_mean_mm_s": 99.75,
+      "error_mean_mm_s": -0.25,
+      "error_rms_mm_s": 2.7838821814150108,
+      "speed_stdev_mm_s": 2.7726341266023544,
+      "max_abs_pwm": 2170
+    }
+  },
+  "final": {
+    "type": "R3OFF",
+    "MS": "12500",
+    "EN": "1",
+    "LINK": "0",
+    "CPR": "60000",
+    "SET": "500",
+    "TA": "0",
+    "TB": "0",
+    "TC": "0",
+    "TD": "0",
+    "VA": "0",
+    "VB": "0",
+    "VC": "0",
+    "VD": "0",
+    "PA": "0",
+    "PB": "0",
+    "PC": "0",
+    "PD": "0",
+    "host_time": 1508.386465254,
+    "phase": "stop"
+  },
+  "log": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/diagnostics/20261208-ground/20261208-201009-ros-x.jsonl"
+}

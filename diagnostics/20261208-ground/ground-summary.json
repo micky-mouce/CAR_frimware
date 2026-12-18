@@ -1,0 +1,820 @@
+{
+  "ground_runs": [
+    {
+      "axis": "x",
+      "speed": 0.1,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 99.25,
+          "error_mean_mm_s": -0.75,
+          "error_rms_mm_s": 2.692582403567252,
+          "speed_stdev_mm_s": 2.5860201081971503,
+          "max_abs_pwm": 2288
+        },
+        "B": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 101.5,
+          "error_mean_mm_s": 1.5,
+          "error_rms_mm_s": 2.8284271247461903,
+          "speed_stdev_mm_s": 2.3979157616563596,
+          "max_abs_pwm": 3203
+        },
+        "C": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 99.5,
+          "error_mean_mm_s": -0.5,
+          "error_rms_mm_s": 3.4641016151377544,
+          "speed_stdev_mm_s": 3.427827300200522,
+          "max_abs_pwm": 2431
+        },
+        "D": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 99.75,
+          "error_mean_mm_s": -0.25,
+          "error_rms_mm_s": 2.7838821814150108,
+          "speed_stdev_mm_s": 2.7726341266023544,
+          "max_abs_pwm": 2170
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1508.386465254,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201009-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 15.0,
+        "B": 17.0,
+        "C": 15.0,
+        "D": 14.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11827,
+        11902
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201009-ros-x.json"
+    },
+    {
+      "axis": "x",
+      "speed": -0.1,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -101.5,
+          "error_mean_mm_s": -1.5,
+          "error_rms_mm_s": 2.8722813232690143,
+          "speed_stdev_mm_s": 2.449489742783178,
+          "max_abs_pwm": 2373
+        },
+        "B": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -101.375,
+          "error_mean_mm_s": -1.375,
+          "error_rms_mm_s": 4.911720676097125,
+          "speed_stdev_mm_s": 4.715334028465004,
+          "max_abs_pwm": 2939
+        },
+        "C": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -98.875,
+          "error_mean_mm_s": 1.125,
+          "error_rms_mm_s": 4.782781617427248,
+          "speed_stdev_mm_s": 4.648588495446763,
+          "max_abs_pwm": 2311
+        },
+        "D": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -100.875,
+          "error_mean_mm_s": -0.875,
+          "error_rms_mm_s": 2.4238399287081647,
+          "speed_stdev_mm_s": 2.2603926650031405,
+          "max_abs_pwm": 2009
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1554.297611857,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201055-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 16.0,
+        "B": 24.0,
+        "C": 16.0,
+        "D": 10.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11823,
+        11897
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201055-ros-x.json"
+    },
+    {
+      "axis": "x",
+      "speed": 0.05,
+      "seconds": 2.0,
+      "run": true,
+      "steady_samples": 10,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": 50,
+          "speed_mean_mm_s": 51.3,
+          "error_mean_mm_s": 1.3,
+          "error_rms_mm_s": 4.347413023856832,
+          "speed_stdev_mm_s": 4.148493702538308,
+          "max_abs_pwm": 1631
+        },
+        "B": {
+          "target_mean_mm_s": 50,
+          "speed_mean_mm_s": 49.7,
+          "error_mean_mm_s": -0.3,
+          "error_rms_mm_s": 4.679743582719036,
+          "speed_stdev_mm_s": 4.670117771534247,
+          "max_abs_pwm": 2142
+        },
+        "C": {
+          "target_mean_mm_s": 50,
+          "speed_mean_mm_s": 50.6,
+          "error_mean_mm_s": 0.6,
+          "error_rms_mm_s": 5.403702434442518,
+          "speed_stdev_mm_s": 5.370288632839021,
+          "max_abs_pwm": 1533
+        },
+        "D": {
+          "target_mean_mm_s": 50,
+          "speed_mean_mm_s": 53,
+          "error_mean_mm_s": 3,
+          "error_rms_mm_s": 5.403702434442518,
+          "speed_stdev_mm_s": 4.494441010848846,
+          "max_abs_pwm": 1346
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "13000",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1568.289434617,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201109-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 26.0,
+        "B": 26.0,
+        "C": 16.0,
+        "D": 30.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11840,
+        11900
+      ],
+      "pulse_samples": 20,
+      "summary_file": "20261208-201109-ros-x.json"
+    },
+    {
+      "axis": "x",
+      "speed": -0.05,
+      "seconds": 2.0,
+      "run": true,
+      "steady_samples": 10,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": -50,
+          "speed_mean_mm_s": -51.3,
+          "error_mean_mm_s": -1.3,
+          "error_rms_mm_s": 4.722287581247038,
+          "speed_stdev_mm_s": 4.539823785126467,
+          "max_abs_pwm": 1569
+        },
+        "B": {
+          "target_mean_mm_s": -50,
+          "speed_mean_mm_s": -49.8,
+          "error_mean_mm_s": 0.2,
+          "error_rms_mm_s": 3.3466401061363023,
+          "speed_stdev_mm_s": 3.340658617698013,
+          "max_abs_pwm": 2078
+        },
+        "C": {
+          "target_mean_mm_s": -50,
+          "speed_mean_mm_s": -50.1,
+          "error_mean_mm_s": -0.1,
+          "error_rms_mm_s": 5.049752469181039,
+          "speed_stdev_mm_s": 5.048762224545735,
+          "max_abs_pwm": 1495
+        },
+        "D": {
+          "target_mean_mm_s": -50,
+          "speed_mean_mm_s": -52.7,
+          "error_mean_mm_s": -2.7,
+          "error_rms_mm_s": 4.012480529547776,
+          "speed_stdev_mm_s": 2.968164415931166,
+          "max_abs_pwm": 1370
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "13000",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1582.279565348,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201123-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 28.0,
+        "B": 34.0,
+        "C": 26.0,
+        "D": 28.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11845,
+        11896
+      ],
+      "pulse_samples": 20,
+      "summary_file": "20261208-201123-ros-x.json"
+    },
+    {
+      "axis": "x",
+      "speed": 0.15,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": 150,
+          "speed_mean_mm_s": 152.875,
+          "error_mean_mm_s": 2.875,
+          "error_rms_mm_s": 5.2796780204857185,
+          "speed_stdev_mm_s": 4.428247395979588,
+          "max_abs_pwm": 2637
+        },
+        "B": {
+          "target_mean_mm_s": 150,
+          "speed_mean_mm_s": 154.625,
+          "error_mean_mm_s": 4.625,
+          "error_rms_mm_s": 6.45174395028197,
+          "speed_stdev_mm_s": 4.498263553861645,
+          "max_abs_pwm": 3303
+        },
+        "C": {
+          "target_mean_mm_s": 150,
+          "speed_mean_mm_s": 152.5,
+          "error_mean_mm_s": 2.5,
+          "error_rms_mm_s": 4.47213595499958,
+          "speed_stdev_mm_s": 3.7080992435478315,
+          "max_abs_pwm": 2744
+        },
+        "D": {
+          "target_mean_mm_s": 150,
+          "speed_mean_mm_s": 152.875,
+          "error_mean_mm_s": 2.875,
+          "error_rms_mm_s": 7.0089228844380935,
+          "speed_stdev_mm_s": 6.392133837772798,
+          "max_abs_pwm": 2368
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1607.33111253,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201148-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 8.0,
+        "B": 8.0,
+        "C": 6.0,
+        "D": 11.33
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11823,
+        11894
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201148-ros-x.json"
+    },
+    {
+      "axis": "x",
+      "speed": -0.15,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": -150,
+          "speed_mean_mm_s": -151.75,
+          "error_mean_mm_s": -1.75,
+          "error_rms_mm_s": 3.122498999199199,
+          "speed_stdev_mm_s": 2.5860201081971503,
+          "max_abs_pwm": 2817
+        },
+        "B": {
+          "target_mean_mm_s": -150,
+          "speed_mean_mm_s": -152,
+          "error_mean_mm_s": -2,
+          "error_rms_mm_s": 4.387482193696061,
+          "speed_stdev_mm_s": 3.905124837953327,
+          "max_abs_pwm": 3211
+        },
+        "C": {
+          "target_mean_mm_s": -150,
+          "speed_mean_mm_s": -149.625,
+          "error_mean_mm_s": 0.375,
+          "error_rms_mm_s": 5.755432216610669,
+          "speed_stdev_mm_s": 5.743202503830071,
+          "max_abs_pwm": 2854
+        },
+        "D": {
+          "target_mean_mm_s": -150,
+          "speed_mean_mm_s": -150.5,
+          "error_mean_mm_s": -0.5,
+          "error_rms_mm_s": 4.092676385936225,
+          "speed_stdev_mm_s": 4.06201920231798,
+          "max_abs_pwm": 2416
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1620.907522511,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201202-ros-x.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 13.33,
+        "B": 11.33,
+        "C": 14.0,
+        "D": 7.33
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11812,
+        11890
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201202-ros-x.json"
+    },
+    {
+      "axis": "y",
+      "speed": 0.1,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -99.375,
+          "error_mean_mm_s": 0.625,
+          "error_rms_mm_s": 8.979142498033985,
+          "speed_stdev_mm_s": 8.957364288673315,
+          "max_abs_pwm": 2668
+        },
+        "B": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 100.75,
+          "error_mean_mm_s": 0.75,
+          "error_rms_mm_s": 5.385164807134504,
+          "speed_stdev_mm_s": 5.332682251925386,
+          "max_abs_pwm": 3309
+        },
+        "C": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 101.375,
+          "error_mean_mm_s": 1.375,
+          "error_rms_mm_s": 6.154266812545585,
+          "speed_stdev_mm_s": 5.998697775350913,
+          "max_abs_pwm": 3487
+        },
+        "D": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -101.375,
+          "error_mean_mm_s": -1.375,
+          "error_rms_mm_s": 4.962358310319802,
+          "speed_stdev_mm_s": 4.768057780690163,
+          "max_abs_pwm": 2743
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1634.402606152,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201215-ros-y.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 23.0,
+        "B": 26.0,
+        "C": 31.0,
+        "D": 12.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11782,
+        11892
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201215-ros-y.json"
+    },
+    {
+      "axis": "y",
+      "speed": -0.1,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 99.75,
+          "error_mean_mm_s": -0.25,
+          "error_rms_mm_s": 5.5901699437494745,
+          "speed_stdev_mm_s": 5.584576975922169,
+          "max_abs_pwm": 2431
+        },
+        "B": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -98.75,
+          "error_mean_mm_s": 1.25,
+          "error_rms_mm_s": 6.34428877022476,
+          "speed_stdev_mm_s": 6.219927652312364,
+          "max_abs_pwm": 2860
+        },
+        "C": {
+          "target_mean_mm_s": -100,
+          "speed_mean_mm_s": -99.625,
+          "error_mean_mm_s": 0.375,
+          "error_rms_mm_s": 5.905505905508858,
+          "speed_stdev_mm_s": 5.893587617063142,
+          "max_abs_pwm": 3121
+        },
+        "D": {
+          "target_mean_mm_s": 100,
+          "speed_mean_mm_s": 99.125,
+          "error_mean_mm_s": -0.875,
+          "error_rms_mm_s": 6.010407640085654,
+          "speed_stdev_mm_s": 5.946374946133148,
+          "max_abs_pwm": 2338
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1647.837403295,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201229-ros-y.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 11.0,
+        "B": 19.0,
+        "C": 13.0,
+        "D": 9.0
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11804,
+        11888
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201229-ros-y.json"
+    },
+    {
+      "axis": "yaw",
+      "speed": 0.3,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": -53,
+          "speed_mean_mm_s": -57.125,
+          "error_mean_mm_s": -4.125,
+          "error_rms_mm_s": 9.48024261292927,
+          "speed_stdev_mm_s": 8.53577032258952,
+          "max_abs_pwm": 1653
+        },
+        "B": {
+          "target_mean_mm_s": 53,
+          "speed_mean_mm_s": 55.125,
+          "error_mean_mm_s": 2.125,
+          "error_rms_mm_s": 3.517811819867572,
+          "speed_stdev_mm_s": 2.8034576865007255,
+          "max_abs_pwm": 1978
+        },
+        "C": {
+          "target_mean_mm_s": -53,
+          "speed_mean_mm_s": -53.25,
+          "error_mean_mm_s": -0.25,
+          "error_rms_mm_s": 4.58257569495584,
+          "speed_stdev_mm_s": 4.575751304430781,
+          "max_abs_pwm": 1786
+        },
+        "D": {
+          "target_mean_mm_s": 53,
+          "speed_mean_mm_s": 50.5,
+          "error_mean_mm_s": -2.5,
+          "error_rms_mm_s": 5.123475382979799,
+          "speed_stdev_mm_s": 4.47213595499958,
+          "max_abs_pwm": 1475
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1669.867431999,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201251-ros-yaw.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 30.19,
+        "B": 30.19,
+        "C": 15.09,
+        "D": 11.32
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11833,
+        11894
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201251-ros-yaw.json"
+    },
+    {
+      "axis": "yaw",
+      "speed": -0.3,
+      "seconds": 1.5,
+      "run": true,
+      "steady_samples": 8,
+      "wheels": {
+        "A": {
+          "target_mean_mm_s": 53,
+          "speed_mean_mm_s": 55.625,
+          "error_mean_mm_s": 2.625,
+          "error_rms_mm_s": 4.227883631321941,
+          "speed_stdev_mm_s": 3.314268395890713,
+          "max_abs_pwm": 1593
+        },
+        "B": {
+          "target_mean_mm_s": -53,
+          "speed_mean_mm_s": -55.375,
+          "error_mean_mm_s": -2.375,
+          "error_rms_mm_s": 8.667467911679857,
+          "speed_stdev_mm_s": 8.335728822364604,
+          "max_abs_pwm": 2190
+        },
+        "C": {
+          "target_mean_mm_s": 53,
+          "speed_mean_mm_s": 54.25,
+          "error_mean_mm_s": 1.25,
+          "error_rms_mm_s": 9.433981132056603,
+          "speed_stdev_mm_s": 9.350802104632521,
+          "max_abs_pwm": 1805
+        },
+        "D": {
+          "target_mean_mm_s": -53,
+          "speed_mean_mm_s": -53.375,
+          "error_mean_mm_s": -0.375,
+          "error_rms_mm_s": 5.208166663999915,
+          "speed_stdev_mm_s": 5.194648688795037,
+          "max_abs_pwm": 1400
+        }
+      },
+      "final": {
+        "type": "R3OFF",
+        "MS": "12500",
+        "EN": "1",
+        "LINK": "0",
+        "CPR": "60000",
+        "SET": "500",
+        "TA": "0",
+        "TB": "0",
+        "TC": "0",
+        "TD": "0",
+        "VA": "0",
+        "VB": "0",
+        "VC": "0",
+        "VD": "0",
+        "PA": "0",
+        "PB": "0",
+        "PC": "0",
+        "PD": "0",
+        "host_time": 1683.266669491,
+        "phase": "stop"
+      },
+      "log": "/home/micky/桌面/连接蓝牙/CAR/diagnostics/20261208-ground/20261208-201304-ros-yaw.jsonl",
+      "wheel_peak_overshoot_percent": {
+        "A": 15.09,
+        "B": 47.17,
+        "C": 26.42,
+        "D": 22.64
+      },
+      "sampled_control_intervals_ms": [
+        10
+      ],
+      "voltage_mv_range": [
+        11832,
+        11885
+      ],
+      "pulse_samples": 15,
+      "summary_file": "20261208-201304-ros-yaw.json"
+    }
+  ],
+  "test_count": 10,
+  "pi_changed": false,
+  "linear_accel_limit_m_s2": 0.3,
+  "yaw_accel_limit_rad_s2": 0.8,
+  "user_observation_first_forward_test": "起步平顺，无明显异常",
+  "user_observation_full_test": "整体平顺，无明显异常",
+  "limits": [
+    "Short pulses and 10 Hz wheel feedback only.",
+    "No independent chassis position, slip or heading measurement.",
+    "No full-speed, combined-motion, payload-change or long-duration validation."
+  ],
+  "aggregate": {
+    "all_final_target_and_pwm_zero": true,
+    "sampled_control_intervals_ms": [
+      10
+    ],
+    "test_count": 10,
+    "max_abs_steady_mean_wheel_error_mm_s": 4.625,
+    "max_steady_wheel_error_rms_mm_s": 9.48024261292927,
+    "max_sampled_pwm": 3487,
+    "battery_mv_range": [
+      11782,
+      11902
+    ],
+    "conclusion": "Retain existing PI for tested low-speed operation; acceleration limit improved observed launch smoothness. Transient overshoot and low-speed rotation ripple remain. No full-speed or independent chassis-tracking validation."
+  }
+}

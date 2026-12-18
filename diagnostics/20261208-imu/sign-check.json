@@ -1,0 +1,20 @@
+{
+  "gyro_sign": 1,
+  "verified": true,
+  "runs": [
+    {
+      "log": "20261208-203556-ros-yaw.jsonl",
+      "valid_samples": 12,
+      "mean_WZ_mrad_s": 127.58333333333333,
+      "yaw_change_rad": 0.15,
+      "BAD": 0
+    },
+    {
+      "log": "20261208-203609-ros-yaw.jsonl",
+      "valid_samples": 12,
+      "mean_WZ_mrad_s": -122.91666666666667,
+      "yaw_change_rad": -0.134,
+      "BAD": 0
+    }
+  ]
+}

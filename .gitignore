@@ -23,3 +23,6 @@ __pycache__/
 /official_c30d/build-ps2/*
 !/official_c30d/build-ps2/C30D_R3_official.bin
 /official_c30d/build-bench/
+
+/official_c30d/build-ros/*
+!/official_c30d/build-ros/C30D_R3_official.bin

@@ -1,0 +1,31 @@
+{
+  "axis": "x",
+  "speed": 0.1,
+  "seconds": 1.5,
+  "run": false,
+  "steady_samples": 0,
+  "wheels": {},
+  "final": {
+    "type": "R3OFF",
+    "MS": "2800",
+    "EN": "0",
+    "LINK": "0",
+    "CPR": "60000",
+    "SET": "500",
+    "TA": "0",
+    "TB": "0",
+    "TC": "0",
+    "TD": "0",
+    "VA": "0",
+    "VB": "0",
+    "VC": "0",
+    "VD": "0",
+    "PA": "0",
+    "PB": "0",
+    "PC": "0",
+    "PD": "0",
+    "host_time": 1385.763607014,
+    "phase": "stop"
+  },
+  "log": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/diagnostics/20261208-ground/20261208-200816-ros-x.jsonl"
+}

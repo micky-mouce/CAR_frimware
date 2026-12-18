@@ -1,0 +1,61 @@
+{
+  "plan": {
+    "mode": "short lateral check at current pose",
+    "waypoints_initial_body_m": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "heading_source": "calibrated gyro",
+    "gyro_sign": 1,
+    "max_translation_m_s": 0.1
+  },
+  "log": "/home/micky/\u684c\u9762/\u8fde\u63a5\u84dd\u7259/CAR/diagnostics/20261208-route/20261208-203647-route.jsonl",
+  "completed": true,
+  "final_pose": {
+    "x": 0.0005422706158857377,
+    "y": 0.006903420975342109,
+    "yaw": 0.007,
+    "encoder_yaw": -0.05797826891596891,
+    "distance": 0.37388418519544137
+  },
+  "stages": [
+    {
+      "index": 1,
+      "target": [
+        0.0,
+        0.2
+      ],
+      "pose": {
+        "x": -0.00105568229213051,
+        "y": 0.18943897464976664,
+        "yaw": -0.007,
+        "encoder_yaw": 0.03476931195265108,
+        "distance": 0.19067629836531524
+      },
+      "elapsed_s": 4.226118975999725
+    },
+    {
+      "index": 2,
+      "target": [
+        0.0,
+        0.0
+      ],
+      "pose": {
+        "x": 0.0005422706158857377,
+        "y": 0.006903420975342109,
+        "yaw": 0.007,
+        "encoder_yaw": -0.05797826891596891,
+        "distance": 0.37388418519544137
+      },
+      "elapsed_s": 4.599316688000272
+    }
+  ],
+  "elapsed_s": 9.325806977999946,
+  "stop_verified": true
+}
