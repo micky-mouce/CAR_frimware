@@ -3,6 +3,7 @@
 #ifdef R3_ROS_CONTROL
 #include "imu_feedback.h"
 #include "user_button.h"
+#include "status_display.h"
 #endif
 #include <stdint.h>
 #include "wheel_pi.h"

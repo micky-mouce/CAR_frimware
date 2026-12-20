@@ -17,7 +17,7 @@ endif
 INC := -ICORE -ISYSTEM/delay -ISYSTEM/sys -ISYSTEM/usart -IUSER -IHARDWARE -IHARDWARE/ICM20948 -IHARDWARE/MPU6050 -IGCC -IBALANCE -IFWLIB/inc -IFreeRTOS/include -IFreeRTOS/portable/GCC/ARM_CM4F -isystem $(NEWLIB)/include/newlib
 SOURCES := USER/main.c USER/stm32f4xx_it.c USER/system_stm32f4xx.c HARDWARE/adc.c HARDWARE/encoder.c HARDWARE/key.c HARDWARE/LED.C HARDWARE/motor.c HARDWARE/oled.c HARDWARE/pstwo.c HARDWARE/timer.c HARDWARE/usartx.c HARDWARE/ICM20948/ICM20948.c HARDWARE/MPU6050/MPU6050.c HARDWARE/I2C.c SYSTEM/delay/delay.c SYSTEM/sys/sys.c SYSTEM/usart/usart.c FWLIB/src/misc.c FWLIB/src/stm32f4xx_gpio.c FWLIB/src/stm32f4xx_rcc.c FWLIB/src/stm32f4xx_syscfg.c FWLIB/src/stm32f4xx_usart.c FWLIB/src/stm32f4xx_adc.c FWLIB/src/stm32f4xx_can.c FWLIB/src/stm32f4xx_tim.c FWLIB/src/stm32f4xx_pwr.c FreeRTOS/croutine.c FreeRTOS/event_groups.c FreeRTOS/list.c FreeRTOS/queue.c FreeRTOS/tasks.c FreeRTOS/timers.c FreeRTOS/portable/GCC/ARM_CM4F/port.c FreeRTOS/portable/MemMang/heap_4.c BALANCE/system.c BALANCE/balance.c BALANCE/robot_select_init.c BALANCE/show.c GCC/syscalls.c GCC/bench.c GCC/wheel_pi.c
 ifeq ($(CONTROL_MODE),ros)
-SOURCES += GCC/imu_feedback.c GCC/user_button.c
+SOURCES += GCC/imu_feedback.c GCC/user_button.c GCC/status_display.c
 endif
 OBJECTS := $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(SOURCES))) $(BUILD_DIR)/GCC/startup.o
 all: $(BUILD_DIR)/C30D_R3_official.bin

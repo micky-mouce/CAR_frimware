@@ -26,3 +26,7 @@ cc=${CC:-gcc}
 "$cc" -std=c99 -Wall -Wextra -Werror -IHardware \
     Tests/test_power_guard.c Hardware/PowerGuard.c Hardware/MecanumTest.c -o "$build_dir/test_power_guard"
 "$build_dir/test_power_guard"
+
+"$cc" -std=c99 -Wall -Wextra -Werror -Wno-misleading-indentation \
+    Tests/test_status_display.c official_c30d/GCC/status_display.c -o "$build_dir/test_status_display"
+"$build_dir/test_status_display"

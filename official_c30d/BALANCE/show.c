@@ -73,10 +73,11 @@ void show_task(void *pvParameters)
             (unsigned long)sample_ms,(unsigned long)counts[0],(unsigned long)counts[1],
             (unsigned long)counts[2],(unsigned long)counts[3]);
         }
-        any_printf(USART1,"R3ROS,VER=1,MS=%lu,READY=%u,ACTIVE=%u,TIMEOUT=300\r\n",
+        any_printf(USART1,"R3ROS,VER=1,MS=%lu,READY=%u,ACTIVE=%u,TIMEOUT=300,V=%u,WHY=%u,UI=1\r\n",
           (unsigned long)getSysTickCnt(),
           (unsigned)(EN && Voltage>=10 && !Flag_Stop && SysVal.Time_count>=CONTROL_DELAY),
-          (unsigned)bench_active);
+          (unsigned)bench_active,(unsigned)(Voltage*1000),
+          (unsigned)(!EN?1:Voltage<10?2:Flag_Stop?3:SysVal.Time_count<CONTROL_DELAY?4:0));
 #endif
         static unsigned hw_divider;
         if(++hw_divider>=2){hw_divider=0;
@@ -128,7 +129,29 @@ extern u8 usb_wait_EnumReady;
 extern u8 usb_showEnum;
 
 void oled_show(void)
-{   
+{
+#ifdef R3_ROS_CONTROL
+    {
+      static uint32_t last_report;
+      char rows[5][22];unsigned row,column;uint32_t now=getSysTickCnt();
+      R3DisplayStatus status;
+      taskENTER_CRITICAL();status=r3_display_snapshot();taskEXIT_CRITICAL();
+      r3_display_render(&status,now,(unsigned)(Voltage*1000),EN,Flag_Stop!=0,
+                        SysVal.Time_count>=CONTROL_DELAY,rows);
+      /* 6-pixel spacing fits 21 ASCII characters. Clear RAM without flicker. */
+      memset(OLED_GRAM,0,sizeof(OLED_GRAM));
+      for(row=0;row<5;row++)for(column=0;rows[row][column]&&column<21;column++)
+        OLED_ShowChar(column*6,row*13,(u8)rows[row][column],12,1);
+      OLED_Refresh_Gram();
+      if((uint32_t)(now-last_report)>=1000u){
+        last_report=now;
+        any_printf(USART1,"R3OLED,L1=%s,L2=%s,L3=%s,L4=%s,L5=%s\r\n",
+                   rows[0],rows[1],rows[2],rows[3],rows[4]);
+      }
+      return;
+    }
+#endif
+   
 //	static int count=0;	 
 	 int Car_Mode_Show;
 	
